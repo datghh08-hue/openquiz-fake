@@ -1,0 +1,12 @@
+HƯỚNG DẪN TẢI OPENQUIZ SRS STUDIO LÊN GITHUB PAGES (KHÔNG LOGO, MIỄN PHÍ 100%)
+==============================================================================
+
+1. (Laptop) Đăng nhập https://github.com/ -> bấm dấu "+" góc trên phải -> chọn "New repository".
+2. (Laptop) Đặt tên kho (vd: openquiz-srs), chọn Public, bấm "Create repository".
+3. (Laptop) Bấm dòng chữ "uploading an existing file" -> giải nén file openquiz_srs_github_pages.zip rồi kéo thả TẤT CẢ các file bên trong (index.html, manifest.json, sw.js, icon-192.png, icon-512.png, robots.txt, .nojekyll) vào khung tải lên -> bấm "Commit changes".
+4. (Laptop) Vào tab "Settings" của kho -> chọn mục "Pages" ở cột trái -> mục Branch chọn "main" (thư mục "/ (root)") -> bấm "Save". Chờ khoảng 1 phút rồi tải lại trang sẽ thấy link dạng: https://<ten-github>.github.io/openquiz-srs/
+5. (Điện thoại) Mở link đó bằng Chrome (Android) hoặc Safari (iPhone) -> bấm nút "📲 Cài app" góc trên cùng. Không còn logo Powered by Netlify!
+
+CÁCH CẬP NHẬT VỀ SAU KHÔNG MẤT LỊCH ÔN:
+- Khi có file index.html mới, vào lại kho GitHub -> bấm "Add file" -> "Upload files" -> thả đè file index.html mới -> bấm "Commit changes".
+- Sau ~1 phút mở lại app trên điện thoại (có mạng), app tự cập nhật bài mới mà giữ nguyên 100% lịch ôn SM-2.
