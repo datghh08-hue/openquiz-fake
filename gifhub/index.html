@@ -761,7 +761,7 @@
                 <span id="sheet-sync-status" style="font-size:12px;color:var(--ink-3)"></span>
               </div>
               <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--surface-3);font-size:12.5px;color:var(--ink-2)">
-                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.4</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
+                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.4.1</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
               </div>
             </div>
 
@@ -2487,9 +2487,9 @@
       for (const p of LEARNING_PATHS) {
         const decksInPath = DECKS_CATALOG.filter(d => d.pathId === p.id);
         p.deckCount = decksInPath.length;
-        if (p.id === 'p5') {
-          const loadedReading = decksInPath.reduce((sum, d) => sum + getDeckCardsPure(appState, d.id).length, 0);
-          p.wordCount = loadedReading;
+        if (p.id === 'p5' || p.id === 'p6') {
+          const loadedInPath = decksInPath.reduce((sum, d) => sum + getDeckCardsPure(appState, d.id).length, 0);
+          p.wordCount = loadedInPath;
         }
       }
       const totalDecks = DECKS_CATALOG.length;
@@ -2732,6 +2732,7 @@
           });
         }
       }
+      if (typeof syncDynamicCatalogTotals === 'function') syncDynamicCatalogTotals();
     }
 
     function updateSheetSyncUI(statusText, badgeText) {
@@ -2862,6 +2863,7 @@
 
     function initGoogleSheetsSyncUI() {
       applySyncedDecksMeta();
+      renderAll();
       const inp = document.getElementById('input-sheet-url');
       if (inp) inp.value = (appState.settings && appState.settings.sheetCsvUrl) || DEFAULT_SHEET_CSV_URL;
       if (appState.settings && appState.settings.lastSheetSync) {
