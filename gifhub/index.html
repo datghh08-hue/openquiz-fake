@@ -761,7 +761,7 @@
                 <span id="sheet-sync-status" style="font-size:12px;color:var(--ink-3)"></span>
               </div>
               <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--surface-3);font-size:12.5px;color:var(--ink-2)">
-                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.4.1</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
+                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.4.2</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
               </div>
             </div>
 
@@ -2815,7 +2815,7 @@
         if (!appState.syncedDecksMeta) appState.syncedDecksMeta = {};
 
         for (const [deckId, info] of Object.entries(grouped)) {
-          const baseList = PRELOADED_WORDS[deckId] || [];
+          const baseList = REAL_DECK_WORDS[deckId] || [];
           const existingCustom = appState.importedWords[deckId] || [];
           const seen = new Set(baseList.concat(existingCustom).map(c => (c.word || '').toLowerCase().trim()));
           for (const item of info.cards) {
