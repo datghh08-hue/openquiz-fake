@@ -761,7 +761,7 @@
                 <span id="sheet-sync-status" style="font-size:12px;color:var(--ink-3)"></span>
               </div>
               <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--surface-3);font-size:12.5px;color:var(--ink-2)">
-                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.3</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
+                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.4</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
               </div>
             </div>
 
@@ -966,7 +966,8 @@
       { id: 'p2', name: 'Copy Vocabulary For IELTS - 27/7/2026', shortName: 'Vocabulary For IELTS', url: 'https://openquiz.ai/learning-path/106658', deckCount: 20, wordCount: 1142, badgeClass: 'badge-peach' },
       { id: 'p3', name: 'Copy B1-B2 Everyday English - 26/6/2026', shortName: 'B1–B2 Everyday', url: 'https://openquiz.ai/learning-path/43082', deckCount: 20, wordCount: 1021, badgeClass: 'badge-sky' },
       { id: 'p4', name: 'Copy Lộ trình A1-A2 tiếng Anh - 26/6/2026', shortName: 'Lộ trình A1–A2', url: 'https://openquiz.ai/learning-path/43080', deckCount: 20, wordCount: 601, badgeClass: 'badge-honey' },
-      { id: 'p5', name: 'Từ vựng Reading song ngữ (20 bài đọc IELTS)', shortName: 'Reading song ngữ', url: 'https://drive.google.com/drive/folders/1hhnCYIQaku8Nhr6XWI-QhLDOYsyEtfo0', deckCount: 20, wordCount: 544, badgeClass: 'badge-lavender' }
+      { id: 'p5', name: 'Từ vựng Reading song ngữ (20 bài đọc IELTS)', shortName: 'Reading song ngữ', url: 'https://drive.google.com/drive/folders/1hhnCYIQaku8Nhr6XWI-QhLDOYsyEtfo0', deckCount: 20, wordCount: 544, badgeClass: 'badge-lavender' },
+      { id: 'p6', name: 'Collocation Speaking (Part 1 · Band 7.0+)', shortName: 'Collocation Speaking', url: 'https://docs.google.com/spreadsheets/d/1bjLlZQqtR57oH3SzqgOtfPzyrLGd67HXaLii0pH-hkU/edit', deckCount: 0, wordCount: 0, badgeClass: 'badge-sage' }
     ];
 
     const DECKS_CATALOG = [
@@ -2050,12 +2051,19 @@
       pill.className = `badge ${stCls} mono`;
       pill.textContent = prog.dueDate && prog.dueDate <= todayStr ? `Đến hạn · ${stText}` : stText;
 
-      // Synonyms & Example
+      // Synonyms & Example (hide synonyms row for Collocation Speaking p6 when empty)
       const synBox = document.getElementById('fc-back-synonyms');
+      const synRow = synBox ? synBox.closest('.fc-syn-row') : null;
+      const cardDeckMeta = getDeckById(card.deckId);
       const syns = (card.synonyms || '').split(/[;,]/).map(s => s.trim()).filter(Boolean);
-      synBox.innerHTML = syns.length > 0
-        ? syns.map(s => `<span class="fc-syn-chip">${escapeHtml(s)}</span>`).join('')
-        : '<span style="opacity:0.75">Chưa có — bấm Sửa thẻ để thêm.</span>';
+      if (synRow && cardDeckMeta && cardDeckMeta.pathId === 'p6' && syns.length === 0) {
+        synRow.style.display = 'none';
+      } else {
+        if (synRow) synRow.style.display = '';
+        synBox.innerHTML = syns.length > 0
+          ? syns.map(s => `<span class="fc-syn-chip">${escapeHtml(s)}</span>`).join('')
+          : '<span style="opacity:0.75">Chưa có — bấm Sửa thẻ để thêm.</span>';
+      }
 
       document.getElementById('fc-back-example').textContent = card.example || 'Chưa có câu mẫu — bấm "Sửa thẻ" ở góc trên để thêm câu ví dụ của bạn.';
       const exVi = document.getElementById('fc-back-example-vi');
