@@ -626,7 +626,7 @@
                   <div class="fc-meaning" id="fc-back-meaning">—</div>
                   <div class="fc-unlocked-box">
                     <div class="fc-syn-row">
-                      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.05em;opacity:0.8;margin-bottom:4px">Từ đồng nghĩa</div>
+                      <div id="fc-back-syn-label" style="font-size:11px;text-transform:uppercase;letter-spacing:0.05em;opacity:0.8;margin-bottom:4px">Từ đồng nghĩa</div>
                       <div id="fc-back-synonyms"></div>
                     </div>
                     <div class="fc-example-row">
@@ -761,7 +761,7 @@
                 <span id="sheet-sync-status" style="font-size:12px;color:var(--ink-3)"></span>
               </div>
               <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--surface-3);font-size:12.5px;color:var(--ink-2)">
-                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.4.2</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
+                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.5</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
               </div>
             </div>
 
@@ -967,7 +967,8 @@
       { id: 'p3', name: 'Copy B1-B2 Everyday English - 26/6/2026', shortName: 'B1–B2 Everyday', url: 'https://openquiz.ai/learning-path/43082', deckCount: 20, wordCount: 1021, badgeClass: 'badge-sky' },
       { id: 'p4', name: 'Copy Lộ trình A1-A2 tiếng Anh - 26/6/2026', shortName: 'Lộ trình A1–A2', url: 'https://openquiz.ai/learning-path/43080', deckCount: 20, wordCount: 601, badgeClass: 'badge-honey' },
       { id: 'p5', name: 'Từ vựng Reading song ngữ (20 bài đọc IELTS)', shortName: 'Reading song ngữ', url: 'https://drive.google.com/drive/folders/1hhnCYIQaku8Nhr6XWI-QhLDOYsyEtfo0', deckCount: 20, wordCount: 544, badgeClass: 'badge-lavender' },
-      { id: 'p6', name: 'Collocation Speaking (Part 1 · Band 7.0+)', shortName: 'Collocation Speaking', url: 'https://docs.google.com/spreadsheets/d/1bjLlZQqtR57oH3SzqgOtfPzyrLGd67HXaLii0pH-hkU/edit', deckCount: 0, wordCount: 0, badgeClass: 'badge-sage' }
+      { id: 'p6', name: 'Collocation Speaking (Part 1 · Band 7.0+)', shortName: 'Collocation Speaking', url: 'https://docs.google.com/spreadsheets/d/1bjLlZQqtR57oH3SzqgOtfPzyrLGd67HXaLii0pH-hkU/edit', deckCount: 0, wordCount: 0, badgeClass: 'badge-sage' },
+      { id: 'p7', name: 'Writing Task 1 · Từ vựng & Cấu trúc (Band 9.0)', shortName: 'Writing Task 1', url: 'https://drive.google.com/file/d/12Lim8f09u2PftY6mVHNkVVV2bJDMY0p0/view?usp=drivesdk', deckCount: 0, wordCount: 0, badgeClass: 'badge-peach' }
     ];
 
     const DECKS_CATALOG = [
@@ -1755,7 +1756,8 @@
       document.getElementById('qt-meaning').textContent = card.meaning;
       const synEl = document.getElementById('qt-synonyms');
       if (card.synonyms && card.synonyms.trim()) {
-        synEl.textContent = `Đồng nghĩa: ${card.synonyms}`;
+        const isWt = deck && (deck.pathId === 'p7' || deck.pathId === 'p8');
+        synEl.textContent = `${isWt ? 'Công dụng (Band 9)' : 'Đồng nghĩa'}: ${card.synonyms}`;
         synEl.style.display = 'block';
       } else {
         synEl.style.display = 'none';
@@ -2051,15 +2053,25 @@
       pill.className = `badge ${stCls} mono`;
       pill.textContent = prog.dueDate && prog.dueDate <= todayStr ? `Đến hạn · ${stText}` : stText;
 
-      // Synonyms & Example (hide synonyms row for Collocation Speaking p6 when empty)
+      // Synonyms / Band 9 Writing Usage Note (p6 hides when empty; p7/p8 shows Band 9 Usage & Conditions)
       const synBox = document.getElementById('fc-back-synonyms');
       const synRow = synBox ? synBox.closest('.fc-syn-row') : null;
+      const synLabel = document.getElementById('fc-back-syn-label');
       const cardDeckMeta = getDeckById(card.deckId);
-      const syns = (card.synonyms || '').split(/[;,]/).map(s => s.trim()).filter(Boolean);
-      if (synRow && cardDeckMeta && cardDeckMeta.pathId === 'p6' && syns.length === 0) {
+      const isWritingPath = Boolean(cardDeckMeta && (cardDeckMeta.pathId === 'p7' || cardDeckMeta.pathId === 'p8'));
+      const rawSyn = (card.synonyms || '').trim();
+      const syns = rawSyn.split(/[;,]/).map(s => s.trim()).filter(Boolean);
+      if (synRow && cardDeckMeta && cardDeckMeta.pathId === 'p6' && !rawSyn) {
         synRow.style.display = 'none';
+      } else if (isWritingPath) {
+        if (synRow) synRow.style.display = rawSyn ? '' : 'none';
+        if (synLabel) synLabel.textContent = '📌 Công dụng & Điều kiện dùng (Band 9)';
+        synBox.innerHTML = rawSyn
+          ? `<div style="line-height:1.5;font-weight:500">${escapeHtml(rawSyn)}</div>`
+          : '';
       } else {
         if (synRow) synRow.style.display = '';
+        if (synLabel) synLabel.textContent = 'Từ đồng nghĩa';
         synBox.innerHTML = syns.length > 0
           ? syns.map(s => `<span class="fc-syn-chip">${escapeHtml(s)}</span>`).join('')
           : '<span style="opacity:0.75">Chưa có — bấm Sửa thẻ để thêm.</span>';
@@ -2487,7 +2499,7 @@
       for (const p of LEARNING_PATHS) {
         const decksInPath = DECKS_CATALOG.filter(d => d.pathId === p.id);
         p.deckCount = decksInPath.length;
-        if (p.id === 'p5' || p.id === 'p6') {
+        if (!['p1', 'p2', 'p3', 'p4'].includes(p.id)) {
           const loadedInPath = decksInPath.reduce((sum, d) => sum + getDeckCardsPure(appState, d.id).length, 0);
           p.wordCount = loadedInPath;
         }
@@ -2710,17 +2722,35 @@
       return rows;
     }
 
+    function ensureDynamicPath(pathId) {
+      if (!pathId || LEARNING_PATHS.some(p => p.id === pathId)) return;
+      const presets = {
+        p8: { name: 'Writing Task 2 · Từ vựng & Cấu trúc (Band 9.0)', shortName: 'Writing Task 2', badgeClass: 'badge-lavender' }
+      };
+      const pr = presets[pathId] || { name: `Lộ trình ${pathId.toUpperCase()} (Tự động từ Sheet)`, shortName: `Lộ trình ${pathId.toUpperCase()}`, badgeClass: 'badge-sage' };
+      LEARNING_PATHS.push({
+        id: pathId,
+        name: pr.name,
+        shortName: pr.shortName,
+        url: 'https://docs.google.com/spreadsheets/d/1bjLlZQqtR57oH3SzqgOtfPzyrLGd67HXaLii0pH-hkU/edit',
+        deckCount: 0,
+        wordCount: 0,
+        badgeClass: pr.badgeClass
+      });
+    }
+
     function applySyncedDecksMeta() {
       const metas = (appState && appState.syncedDecksMeta) || {};
       for (const [deckId, meta] of Object.entries(metas)) {
         if (!meta || !deckId) continue;
+        const pathId = meta.pathId || 'p5';
+        ensureDynamicPath(pathId);
         const existing = DECKS_CATALOG.find(d => d.id === deckId);
         if (existing) {
           if (meta.title) existing.title = meta.title;
           if (meta.url) existing.url = meta.url;
           if (meta.words && meta.words > existing.words) existing.words = meta.words;
         } else {
-          const pathId = meta.pathId || 'p5';
           const samePath = DECKS_CATALOG.filter(d => d.pathId === pathId);
           DECKS_CATALOG.push({
             id: deckId,
