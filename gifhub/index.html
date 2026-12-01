@@ -313,33 +313,53 @@
     .alert-ok { background: var(--sage-bg); border: 1px solid var(--sage-border); color: var(--sage-ink); }
     .chart-wrap { position: relative; height: 240px; width: 100%; }
 
-    /* Flashcard Studio */
-    .studio-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    /* Flashcard Studio — Studio-Grade Auto-Expanding Grid Stack (Zero Overlap) */
+    .studio-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .studio-top-main { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; }
+    .studio-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .select-input, .text-input {
       min-height: 44px; padding: 10px 14px; border-radius: var(--r-inner);
       border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--ink-1);
       font-family: var(--font-sans); font-size: 14px;
     }
 
-    .flashcard-stage { perspective: 1200px; width: 100%; max-width: 780px; margin: 0 auto 20px; }
-    .flashcard-inner { position: relative; width: 100%; min-height: 380px; transform-style: preserve-3d; transition: transform 0.5s var(--ease-spring); cursor: pointer; }
+    .flashcard-stage { perspective: 1400px; width: 100%; max-width: 780px; margin: 0 auto 18px; }
+    .flashcard-inner {
+      display: grid; grid-template-columns: 1fr; position: relative; width: 100%;
+      transform-style: preserve-3d; transition: transform 0.5s var(--ease-spring); cursor: pointer;
+    }
     .flashcard-inner.flipped { transform: rotateY(180deg); }
     .flashcard-face {
-      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      background: var(--surface-1); border: 1px solid var(--border-strong); border-radius: 24px;
-      padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 10px 30px rgba(38,32,27,0.06), inset 0 1px 0 rgba(255,255,255,0.9);
+      grid-area: 1 / 1; position: relative; width: 100%; min-height: 360px; height: auto;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--surface-1); border: 1px solid var(--border-strong); border-radius: 22px;
+      padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: 0 10px 28px rgba(38,32,27,0.06), inset 0 1px 0 rgba(255,255,255,0.92);
     }
-    .flashcard-back { transform: rotateY(180deg); background: linear-gradient(180deg, #FFFDF8 0%, #FAF3E7 100%); }
-    .fc-header, .fc-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .fc-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 0; gap: 10px; }
-    .fc-word { font-family: var(--font-serif); font-size: clamp(1.85rem, 4vw, 2.7rem); font-weight: 600; color: var(--ink-1); line-height: 1.15; letter-spacing: -0.02em; }
-    .fc-ipa { font-family: var(--font-mono); font-size: 16px; color: var(--ink-2); }
-    .fc-meaning { font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.95rem); font-weight: 600; color: var(--ink-1); line-height: 1.3; }
-    .fc-unlocked-box { width: 100%; max-width: 620px; margin-top: 8px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
-    .fc-syn-row { background: var(--lavender-bg); border: 1px solid var(--lavender-border); border-radius: var(--r-inner); padding: 10px 14px; color: var(--lavender-ink); font-size: 14px; }
+    .flashcard-back { transform: rotateY(180deg); background: linear-gradient(180deg, #FFFDF8 0%, #FAF4E8 100%); }
+    .fc-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .fc-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      border-top: 1px solid var(--surface-3); padding-top: 12px; margin-top: 4px;
+    }
+    .fc-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 0; gap: 12px; }
+    .fc-word { font-family: var(--font-serif); font-size: clamp(1.75rem, 4vw, 2.6rem); font-weight: 600; color: var(--ink-1); line-height: 1.2; letter-spacing: -0.02em; word-break: break-word; }
+    .fc-ipa { font-family: var(--font-mono); font-size: 15px; color: var(--ink-2); }
+    .fc-meaning { font-family: var(--font-serif); font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 600; color: var(--ink-1); line-height: 1.3; }
+    .fc-unlocked-box { width: 100%; max-width: 640px; margin-top: 4px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .fc-syn-row { background: var(--lavender-bg); border: 1px solid var(--lavender-border); border-radius: var(--r-inner); padding: 12px 14px; color: var(--lavender-ink); font-size: 14px; line-height: 1.5; }
     .fc-syn-chip { border-bottom: 1.5px dashed var(--lavender-ink); font-weight: 600; margin-right: 10px; display: inline-block; }
-    .fc-example-row { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-inner); padding: 12px 14px; font-size: 14px; color: var(--ink-1); display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .fc-example-row { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-inner); padding: 14px; font-size: 14px; line-height: 1.55; color: var(--ink-1); display: flex; flex-direction: column; gap: 10px; }
+    .fc-example-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .accent-toggle {
+      display: inline-flex; align-items: center; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--r-pill); padding: 2px; gap: 2px;
+    }
+    .accent-opt {
+      border: none; background: transparent; color: var(--ink-2); font-family: var(--font-sans);
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: var(--r-pill); cursor: pointer;
+    }
+    .accent-opt.active { background: var(--cta-bg); color: var(--cta-ink); }
 
     .oq-controls {
       max-width: 780px; margin: 0 auto 24px; background: var(--surface-1);
@@ -391,8 +411,15 @@
       .mobile-nav { display: grid; }
       .main-container { padding: 16px 16px 96px; }
       .hero-main, .hero-side, .card { padding: 18px; }
-      .flashcard-face { padding: 20px; }
-      .flashcard-inner { min-height: 360px; }
+      .studio-top { flex-direction: column; align-items: stretch; gap: 8px; }
+      .studio-top-main { width: 100%; }
+      .studio-top-main select { max-width: 100% !important; width: 100%; }
+      .studio-top-actions { width: 100%; justify-content: space-between; }
+      .studio-top-actions .btn { flex: 1; justify-content: center; padding: 6px 8px; font-size: 12.5px; }
+      .flashcard-face { padding: 18px 16px; min-height: 320px; border-radius: 18px; }
+      .oq-controls { padding: 14px; gap: 12px; }
+      .srs-btn { min-height: 52px; padding: 6px 4px; }
+      .srs-btn-label { font-size: 12px; }
       .autosave-text-full { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -574,13 +601,13 @@
       <!-- VIEW 2: LẬT THẺ (WORD-LEVEL SM-2 STUDIO) -->
       <section id="view-flashcard" class="view-section" aria-label="Phòng lật thẻ SRS theo từ">
         <div class="studio-top">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1">
-            <select id="studio-deck-select" class="select-input" style="max-width:420px;width:100%" aria-label="Chọn phiên ôn hoặc bộ thẻ"></select>
-            <a id="studio-openquiz-link" href="https://openquiz.ai/study-set/5298" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Mở OpenQuiz ↗</a>
+          <div class="studio-top-main">
+            <select id="studio-deck-select" class="select-input" style="max-width:460px;width:100%" aria-label="Chọn phiên ôn hoặc bộ thẻ"></select>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="studio-top-actions">
+            <a id="studio-openquiz-link" href="https://openquiz.ai/study-set/5298" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Nguồn ↗</a>
             <button type="button" class="btn btn-sm" id="btn-open-guide">Hướng dẫn</button>
-            <button type="button" class="btn btn-sm" id="btn-quick-import-deck">+ Nạp thêm từ</button>
+            <button type="button" class="btn btn-sm" id="btn-quick-import-deck">+ Nạp từ</button>
           </div>
         </div>
 
@@ -609,17 +636,23 @@
                 <div class="fc-footer">
                   <label class="toggle-switch">
                     <input type="checkbox" id="toggle-auto-speak" />
-                    <span>Tự động phát âm</span>
+                    <span>Tự phát âm</span>
                   </label>
-                  <button type="button" class="btn btn-sm" id="btn-speak-word" title="Phát âm (phím A)">🔊 Phát âm</button>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <div class="accent-toggle" role="group" aria-label="Chọn giọng Anh hoặc Mỹ">
+                      <button type="button" class="accent-opt active" data-accent="en-US">🇺🇸 Mỹ</button>
+                      <button type="button" class="accent-opt" data-accent="en-GB">🇬🇧 Anh</button>
+                    </div>
+                    <button type="button" class="btn btn-sm" id="btn-speak-word" title="Phát âm giọng bản xứ (phím A)">🔊 Đọc</button>
+                  </div>
                 </div>
               </div>
 
               <!-- BACK -->
               <div class="flashcard-face flashcard-back">
-                <div class="fc-header">
-                  <span class="badge badge-lavender">🔓 Đã mở khóa & bổ sung Đồng nghĩa + Câu mẫu</span>
-                  <button type="button" class="btn btn-sm" id="btn-edit-card">✎ Sửa thẻ</button>
+                <div class="fc-header" style="flex-wrap:nowrap">
+                  <span class="badge badge-lavender">🔓 Mặt sau · Chi tiết</span>
+                  <button type="button" class="btn btn-sm" id="btn-edit-card" style="min-height:34px;padding:4px 10px">✎ Sửa</button>
                 </div>
 
                 <div class="fc-body">
@@ -630,21 +663,21 @@
                       <div id="fc-back-synonyms"></div>
                     </div>
                     <div class="fc-example-row">
-                      <div style="flex:1">
-                        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-3);margin-bottom:4px">Câu mẫu</div>
-                        <div id="fc-back-example" style="font-weight:500"></div>
-                        <div id="fc-back-example-vi" style="font-size:13px;color:var(--ink-2);margin-top:4px;display:none"></div>
+                      <div class="fc-example-top">
+                        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-3)">Câu mẫu</span>
+                        <div style="display:flex;gap:6px">
+                          <button type="button" class="btn btn-sm" id="btn-speak-example" title="Đọc câu mẫu giọng Anh/Mỹ" style="min-height:32px;padding:4px 10px">🔊 Đọc câu</button>
+                          <button type="button" class="btn btn-sm" id="btn-toggle-translate" title="Hiện/ẩn nghĩa câu mẫu" style="min-height:32px;padding:4px 10px">Dịch</button>
+                        </div>
                       </div>
-                      <div style="display:flex;gap:6px;flex-shrink:0">
-                        <button type="button" class="btn btn-sm" id="btn-speak-example" title="Đọc câu mẫu">🔊</button>
-                        <button type="button" class="btn btn-sm" id="btn-toggle-translate" title="Hiện/ẩn nghĩa câu mẫu">Dịch</button>
-                      </div>
+                      <div id="fc-back-example" style="font-weight:500;color:var(--ink-1)"></div>
+                      <div id="fc-back-example-vi" style="font-size:13.5px;color:var(--ink-2);padding-top:6px;border-top:1px dashed var(--border);display:none"></div>
                     </div>
                   </div>
                 </div>
 
                 <div class="fc-footer">
-                  <span style="font-size:12px;color:var(--ink-3)" id="fc-back-word-ref"></span>
+                  <span style="font-size:12px;color:var(--ink-3);font-weight:600" id="fc-back-word-ref"></span>
                   <span style="font-size:12px;color:var(--ink-3)" class="mono" id="fc-back-srs-meta"></span>
                 </div>
               </div>
@@ -761,7 +794,7 @@
                 <span id="sheet-sync-status" style="font-size:12px;color:var(--ink-3)"></span>
               </div>
               <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--surface-3);font-size:12.5px;color:var(--ink-2)">
-                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.5</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
+                <strong>Tầng 2 · Hệ thống &amp; Tính năng (GitHub Pages):</strong> Phiên bản <code class="mono">v2.6</code> — chỉ cần thả đè <code class="mono">index.html</code> lên GitHub khi bạn muốn nâng cấp giao diện hoặc tính năng mới.
               </div>
             </div>
 
@@ -864,6 +897,24 @@
         <label class="toggle-switch"><input type="checkbox" id="set-show-ipa" checked /><span>Hiển thị phiên âm IPA ở mặt trước</span></label>
         <label class="toggle-switch"><input type="checkbox" id="set-show-pos" checked /><span>Hiển thị loại từ ở mặt trước</span></label>
         <label class="toggle-switch"><input type="checkbox" id="set-reverse-mode" /><span>Chế độ ngược (Nghĩa Việt trước → đoán Tiếng Anh)</span></label>
+        <div style="border-top:1px solid var(--surface-3);padding-top:14px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;font-weight:700;color:var(--ink-1)">🎙️ Giọng phát âm bản xứ (Anh / Mỹ)</div>
+          <label class="toggle-switch"><input type="checkbox" id="set-prefer-human-audio" checked /><span>Ưu tiên audio người thật bản xứ (từ điển Oxford/Wiktionary) cho từ vựng</span></label>
+          <div class="form-group" style="margin:0">
+            <label for="set-voice-accent">Chọn giọng chuẩn</label>
+            <select id="set-voice-accent" class="select-input">
+              <option value="en-US">🇺🇸 Anh - Mỹ (American English)</option>
+              <option value="en-GB">🇬🇧 Anh - Anh (British English)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label for="set-custom-voice">Giọng đọc câu mẫu trên thiết bị (tự tránh giọng Google robot)</label>
+            <select id="set-custom-voice" class="select-input">
+              <option value="">Tự động chọn giọng bản xứ tự nhiên nhất</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-test-voice">🔊 Nghe thử giọng hiện tại</button>
+        </div>
       </div>
       <div style="display:flex;justify-content:flex-end;margin-top:20px">
         <button type="button" class="btn btn-primary" data-close-modal="modal-card-settings">Xong</button>
@@ -1489,6 +1540,9 @@
           showIpa: true,
           showPos: true,
           reverseMode: false,
+          voiceAccent: 'en-US',
+          preferHumanAudio: true,
+          preferredVoiceName: '',
           sheetCsvUrl: 'https://docs.google.com/spreadsheets/d/1bjLlZQqtR57oH3SzqgOtfPzyrLGd67HXaLii0pH-hkU/gviz/tq?tqx=out:csv&sheet=VocabSync',
           lastSheetSync: ''
         },
@@ -1568,18 +1622,146 @@
       setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.25s ease'; setTimeout(() => t.remove(), 260); }, 2300);
     }
 
-    function speakText(text) {
-      if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        showToast('Trình duyệt này chưa hỗ trợ phát âm.');
-        return;
+    // Native US/UK Pronunciation Engine: Real Human Dictionary MP3 first, then Natural/Neural US/UK voice (avoiding robotic Google TTS)
+    const dictAudioCache = {};
+    let activeAudioEl = null;
+
+    function extractDictAudioUrl(entries, accent) {
+      if (!Array.isArray(entries)) return '';
+      const wantUK = accent === 'en-GB';
+      const urls = [];
+      for (const entry of entries) {
+        const phs = Array.isArray(entry.phonetics) ? entry.phonetics : [];
+        for (const p of phs) {
+          if (p && p.audio && /^https?:\/\//i.test(p.audio)) urls.push(p.audio);
+        }
       }
+      if (urls.length === 0) return '';
+      const preferred = urls.find(u => wantUK ? /(-uk|-gb|_gb|\.uk)/i.test(u) : /(-us|_us|\.us)/i.test(u));
+      return preferred || urls[0];
+    }
+
+    function pickBestNativeVoice(voices, accent, customVoiceName) {
+      if (!Array.isArray(voices) || voices.length === 0) return null;
+      if (customVoiceName) {
+        const exact = voices.find(v => v.name === customVoiceName);
+        if (exact) return exact;
+      }
+      const targetLang = (accent || 'en-US').toLowerCase();
+      const langPrefix = targetLang.startsWith('en-gb') ? 'en-gb' : 'en-us';
+      const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      if (enVoices.length === 0) return null;
+
+      const scoreVoice = v => {
+        const n = (v.name || '').toLowerCase();
+        const l = (v.lang || '').toLowerCase();
+        let score = 0;
+        if (l.startsWith(langPrefix)) score += 60;
+        else if (l.startsWith('en-us') || l.startsWith('en-gb')) score += 20;
+        // Strongly prefer natural / neural / human-like US/UK voices
+        if (/natural|neural|online|enhanced|premium|siri|studio/i.test(n)) score += 80;
+        if (/aria|jenny|guy|sonia|libby|ryan|samantha|ava|allison|daniel|serena|martha|karen|oliver|kate/i.test(n)) score += 45;
+        if (v.localService === false && !/google/i.test(n)) score += 20;
+        // Strictly deprioritize robotic Google Android/Chrome TTS voices
+        if (/google/i.test(n)) score -= 70;
+        if (/compact|espeak|pico|robot/i.test(n)) score -= 90;
+        return score;
+      };
+      return enVoices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
+    }
+
+    function speakWithSynthesis(text, accent) {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US';
+        u.lang = accent || 'en-US';
         u.rate = 0.94;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const best = pickBestNativeVoice(voices, accent, appState.settings && appState.settings.preferredVoiceName);
+        if (best) { u.voice = best; u.lang = best.lang || u.lang; }
         window.speechSynthesis.speak(u);
       } catch (e) {}
+    }
+
+    function cleanWordForDictionary(raw) {
+      const cleaned = (raw || '').split(/[\/→;,(]/)[0].trim().toLowerCase();
+      if (!cleaned || cleaned.split(/\s+/).length > 2) return '';
+      if (/[^a-z'\-\s]/.test(cleaned)) return '';
+      return cleaned;
+    }
+
+    async function speakText(text) {
+      if (!text || typeof window === 'undefined') return;
+      const accent = (appState.settings && appState.settings.voiceAccent) || 'en-US';
+      const preferHuman = !(appState.settings && appState.settings.preferHumanAudio === false);
+
+      if (activeAudioEl) {
+        try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (e) {}
+        activeAudioEl = null;
+      }
+
+      // Tier 1: Real Human Native US/UK MP3 from Dictionary API for single/short vocabulary words
+      const lookupWord = preferHuman && typeof fetch === 'function' && (!navigator || navigator.onLine !== false)
+        ? cleanWordForDictionary(text)
+        : '';
+
+      if (lookupWord) {
+        const cacheKey = `${accent}::${lookupWord}`;
+        let audioUrl = dictAudioCache[cacheKey];
+        if (audioUrl === undefined) {
+          try {
+            const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lookupWord)}`);
+            if (resp.ok) {
+              const json = await resp.json();
+              audioUrl = extractDictAudioUrl(json, accent) || '';
+            } else {
+              audioUrl = '';
+            }
+          } catch (e) {
+            audioUrl = '';
+          }
+          dictAudioCache[cacheKey] = audioUrl;
+        }
+        if (audioUrl && typeof Audio === 'function') {
+          try {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            const audio = new Audio(audioUrl);
+            activeAudioEl = audio;
+            await audio.play();
+            return;
+          } catch (e) {
+            // Fall through to natural voice synthesis
+          }
+        }
+      }
+
+      // Tier 2: Best Natural/Neural US/UK Voice Synthesis (deprioritizing robotic Google TTS)
+      speakWithSynthesis(text, accent);
+    }
+
+    function syncVoiceUI() {
+      const accent = (appState.settings && appState.settings.voiceAccent) || 'en-US';
+      document.querySelectorAll('.accent-opt').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-accent') === accent);
+      });
+      const accSel = document.getElementById('set-voice-accent');
+      if (accSel) accSel.value = accent;
+      const humChk = document.getElementById('set-prefer-human-audio');
+      if (humChk) humChk.checked = !(appState.settings && appState.settings.preferHumanAudio === false);
+
+      const voiceSel = document.getElementById('set-custom-voice');
+      if (voiceSel && typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.getVoices) {
+        const voices = window.speechSynthesis.getVoices().filter(v => v.lang && /^en-(US|GB)/i.test(v.lang));
+        const cur = (appState.settings && appState.settings.preferredVoiceName) || '';
+        const opts = ['<option value="">Tự động chọn giọng bản xứ tự nhiên nhất</option>'].concat(
+          voices.map(v => {
+            const tag = v.lang.toLowerCase().startsWith('en-gb') ? '🇬🇧' : '🇺🇸';
+            return `<option value="${escapeHtml(v.name)}"${v.name === cur ? ' selected' : ''}>${tag} ${escapeHtml(v.name)}</option>`;
+          })
+        );
+        voiceSel.innerHTML = opts.join('');
+      }
     }
 
     /* =========================================================================
@@ -2915,10 +3097,53 @@
       syncFromGoogleSheet(true);
     }
 
+    function initVoiceSettingsUI() {
+      syncVoiceUI();
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = syncVoiceUI;
+      }
+      document.querySelectorAll('.accent-opt').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          appState.settings.voiceAccent = btn.getAttribute('data-accent') || 'en-US';
+          appState.settings.preferredVoiceName = '';
+          saveState();
+          syncVoiceUI();
+          showToast(appState.settings.voiceAccent === 'en-GB' ? 'Đã chuyển sang giọng Anh - Anh (🇬🇧 UK)' : 'Đã chuyển sang giọng Anh - Mỹ (🇺🇸 US)');
+          if (fcCards[fcIndex]) speakText(fcCards[fcIndex].word);
+        });
+      });
+      const accSel = document.getElementById('set-voice-accent');
+      if (accSel) accSel.addEventListener('change', () => {
+        appState.settings.voiceAccent = accSel.value;
+        appState.settings.preferredVoiceName = '';
+        saveState();
+        syncVoiceUI();
+      });
+      const humChk = document.getElementById('set-prefer-human-audio');
+      if (humChk) humChk.addEventListener('change', () => {
+        appState.settings.preferHumanAudio = humChk.checked;
+        saveState();
+      });
+      const voiceSel = document.getElementById('set-custom-voice');
+      if (voiceSel) voiceSel.addEventListener('change', () => {
+        appState.settings.preferredVoiceName = voiceSel.value;
+        saveState();
+      });
+      const testBtn = document.getElementById('btn-test-voice');
+      if (testBtn) testBtn.addEventListener('click', () => {
+        const sample = appState.settings.voiceAccent === 'en-GB'
+          ? 'conservation'
+          : 'resilient';
+        speakText(sample);
+      });
+    }
+
     if (typeof document !== 'undefined') {
       document.addEventListener('DOMContentLoaded', () => {
         initPwaAndPrivacy();
         initGoogleSheetsSyncUI();
+        initVoiceSettingsUI();
       });
     }
   </script>
