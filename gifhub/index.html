@@ -3101,6 +3101,8 @@
         }
 
         let addedCount = 0;
+        let removedCount = 0;
+        let updatedCount = 0;
         const grouped = {};
         for (let r = 1; r < matrix.length; r++) {
           const row = matrix[r];
@@ -3133,43 +3135,107 @@
         for (const [deckId, info] of Object.entries(grouped)) {
           const baseList = REAL_DECK_WORDS[deckId] || [];
           const existingCustom = appState.importedWords[deckId] || [];
-          const seen = new Set(baseList.concat(existingCustom).map(c => (c.word || '').toLowerCase().trim()));
+          const manualCards = existingCustom.filter(c => !(c.id || '').includes('_sh_'));
+          const oldSheetCards = existingCustom.filter(c => (c.id || '').includes('_sh_'));
+
+          const baseAndManualSeen = new Set(baseList.concat(manualCards).map(c => (c.word || '').toLowerCase().trim()));
+          const oldSheetByWord = new Map();
+          let maxShNum = baseList.length + manualCards.length;
+          for (const c of oldSheetCards) {
+            const k = (c.word || '').toLowerCase().trim();
+            if (k && !oldSheetByWord.has(k)) oldSheetByWord.set(k, c);
+            const m = String(c.id || '').match(/_sh_(\d+)$/);
+            if (m) maxShNum = Math.max(maxShNum, parseInt(m[1], 10));
+          }
+
+          const newSheetCards = [];
+          const sheetSeen = new Set();
+          const keptOldIds = new Set();
+
           for (const item of info.cards) {
             const key = item.word.toLowerCase().trim();
-            if (seen.has(key)) continue;
-            seen.add(key);
-            const nextNum = baseList.length + existingCustom.length + 1;
-            existingCustom.push({
-              id: `${deckId}_sh_${nextNum}`,
-              word: item.word,
-              pos: item.pos,
-              ipa: item.ipa,
-              meaning: item.meaning,
-              synonyms: item.synonyms,
-              example: item.example,
-              exampleVi: item.exampleVi
-            });
-            addedCount++;
+            if (!key || baseAndManualSeen.has(key) || sheetSeen.has(key)) continue;
+            sheetSeen.add(key);
+
+            const oldCard = oldSheetByWord.get(key);
+            if (oldCard) {
+              keptOldIds.add(oldCard.id);
+              const changed = (
+                (oldCard.pos || '') !== item.pos ||
+                (oldCard.ipa || '') !== item.ipa ||
+                (oldCard.meaning || '') !== item.meaning ||
+                (oldCard.synonyms || '') !== item.synonyms ||
+                (oldCard.example || '') !== item.example ||
+                (oldCard.exampleVi || '') !== item.exampleVi
+              );
+              if (changed) updatedCount++;
+              newSheetCards.push({
+                id: oldCard.id,
+                word: item.word,
+                pos: item.pos,
+                ipa: item.ipa,
+                meaning: item.meaning,
+                synonyms: item.synonyms,
+                example: item.example,
+                exampleVi: item.exampleVi
+              });
+            } else {
+              maxShNum++;
+              newSheetCards.push({
+                id: `${deckId}_sh_${maxShNum}`,
+                word: item.word,
+                pos: item.pos,
+                ipa: item.ipa,
+                meaning: item.meaning,
+                synonyms: item.synonyms,
+                example: item.example,
+                exampleVi: item.exampleVi
+              });
+              addedCount++;
+            }
           }
-          if (existingCustom.length > 0) {
-            appState.importedWords[deckId] = existingCustom;
+
+          for (const oldCard of oldSheetCards) {
+            if (!keptOldIds.has(oldCard.id)) {
+              removedCount++;
+              if (appState.wordProgress && appState.wordProgress[oldCard.id]) {
+                delete appState.wordProgress[oldCard.id];
+              }
+            }
           }
+
+          const mergedCustom = manualCards.concat(newSheetCards);
+          if (mergedCustom.length > 0) {
+            appState.importedWords[deckId] = mergedCustom;
+          } else {
+            delete appState.importedWords[deckId];
+          }
+
           appState.syncedDecksMeta[deckId] = {
             pathId: info.pathId,
             title: info.title,
             url: info.url,
-            words: baseList.length + existingCustom.length
+            words: baseList.length + mergedCustom.length
           };
         }
 
         applySyncedDecksMeta();
+        if ((addedCount > 0 || removedCount > 0 || updatedCount > 0) && appState.activeSessionId) {
+          loadStudioSession(appState.activeSessionId, false);
+        }
         const nowLabel = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-        appState.settings.lastSheetSync = `${nowLabel} (${Object.keys(grouped).length} bài · +${addedCount} từ mới)`;
+        const diffParts = [`+${addedCount} mới`];
+        if (removedCount > 0) diffParts.push(`-${removedCount} cũ`);
+        appState.settings.lastSheetSync = `${nowLabel} (${Object.keys(grouped).length} bài · ${diffParts.join(', ')})`;
         saveState();
         renderAll();
         updateSheetSyncUI(`Đã đồng bộ lúc ${appState.settings.lastSheetSync}`, 'Đã kết nối');
         if (!silent) {
-          showToast(addedCount > 0 ? `Đã tải thêm ${addedCount} từ mới từ Google Sheets!` : 'Kho từ vựng đã là bản mới nhất.');
+          if (addedCount > 0 || removedCount > 0 || updatedCount > 0) {
+            showToast(`Đã đồng bộ Google Sheets (+${addedCount} mới${removedCount > 0 ? `, bỏ ${removedCount} từ cũ` : ''})!`);
+          } else {
+            showToast('Kho từ vựng đã là bản mới nhất.');
+          }
         }
       } catch (err) {
         updateSheetSyncUI(`Chưa kết nối được (${err.message})`, 'Cần bật chia sẻ');
