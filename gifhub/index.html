@@ -1323,13 +1323,83 @@
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: var(--r-card);
-      padding: 15px 18px;
+      padding: 14px 16px;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
       cursor: pointer;
       transition: border-color var(--dur-fast) var(--ease-fade), background-color var(--dur-fast) var(--ease-fade);
+    }
+    .word-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      width: 100%;
+    }
+    .word-row-term {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink-1);
+      flex: 1 1 140px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .word-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+    .word-row-status {
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .word-row-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+    }
+    .word-row-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .word-row-ipa {
+      font-size: 12px;
+      color: var(--ink-3);
+      overflow-wrap: anywhere;
+    }
+    .word-row-meaning {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink-2);
+      overflow-wrap: break-word;
+    }
+    .word-row-syn {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--lavender-ink);
+      margin-top: 2px;
+      overflow-wrap: break-word;
+    }
+    .word-row-ex {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-3);
+      margin-top: 2px;
+      font-style: italic;
+      overflow-wrap: break-word;
     }
     .word-row:hover { border-color: var(--border-strong); background: var(--surface-2); }
     .word-row.active-card {
@@ -1714,6 +1784,13 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+    .fc-dock-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: nowrap;
     }
     .fc-dock-divider { width: 1px; height: 22px; background: var(--border-strong); flex-shrink: 0; }
     .leaf-divider {
@@ -2172,11 +2249,46 @@
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    @media (hover: none) and (pointer: coarse) {
+      .kbd-only-hint { display: none !important; }
+    }
+
     @media (max-width: 820px) {
       .topbar-inner { padding: 10px 16px; gap: 10px; }
       .nav-tabs { display: none; }
       .mobile-nav { display: grid; }
       .reading-map-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .kbd-only-hint { display: none !important; }
+      .fc-audio-dock {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        border-radius: 20px;
+        padding: 10px 12px;
+      }
+      .fc-dock-divider { display: none; }
+      .fc-dock-group-top {
+        width: 100%;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: nowrap;
+      }
+      .fc-dock-group-actions {
+        width: 100%;
+        gap: 8px;
+      }
+      .fc-dock-group-actions .btn {
+        flex: 1;
+        justify-content: center;
+        min-height: 36px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .fc-audio-dock { padding: 9px 10px; }
+      .fc-dock-group-top { gap: 6px; }
+      .accent-opt { padding: 4px 8px; font-size: 11.5px; }
+      .speed-opt { padding: 4px 6px; font-size: 10.5px; }
     }
 
     @media (max-width: 640px) {
@@ -2211,6 +2323,14 @@
       .srs-btn-label { font-size: 12px; }
       .srs-btn-int { font-size: 10px; }
       .reading-map-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+      .word-row { padding: 13px 14px; gap: 6px; }
+      .word-row-head { gap: 6px 8px; }
+      .word-row-term { flex: 1 1 130px; }
+      .word-row-actions { gap: 5px; }
+      .word-row-actions .star-btn,
+      .word-row-actions .btn-sm { min-height: 32px; padding: 4px 8px; }
+      .word-row-actions .star-btn { width: 32px; height: 32px; padding: 0; }
+      .word-row-status { font-size: 10.5px; }
       .toast-container { left: 16px; right: 16px; }
     }
 
@@ -2570,7 +2690,7 @@
                   <div class="leaf-divider" aria-hidden="true">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-3-7-7-7-11 3.5 0 6 1.8 7 4 1-2.2 3.5-4 7-4 0 4-2.5 8-7 11Z"/></svg>
                   </div>
-                  <div style="font-size:13px;color:var(--ink-3)">Chạm thẻ hoặc nhấn Space để lật · A: đọc · R: nghe lại · 1–5: chấm</div>
+                  <div class="kbd-only-hint" style="font-size:13px;color:var(--ink-3)">Chạm thẻ hoặc nhấn Space để lật · A: đọc · R: nghe lại · 1–5: chấm</div>
                 </div>
 
                 <div class="fc-footer">
@@ -2659,7 +2779,7 @@
                 <span>Tự chuyển khi đúng</span>
               </label>
             </div>
-            <div class="quiz-meta-row" style="justify-content:center">
+            <div class="quiz-meta-row kbd-only-hint" style="justify-content:center">
               <span>Phím tắt: <code class="mono">1–4</code> chọn đáp án · <code class="mono">Enter</code> câu tiếp</span>
             </div>
             <div id="sq-feedback" style="text-align:center;display:none"></div>
@@ -2725,7 +2845,7 @@
                 <button type="button" class="btn btn-sm" id="btn-clz-hint">Gợi ý chữ cái</button>
                 <button type="button" class="btn btn-idk" id="btn-clz-idk">Tôi không biết</button>
               </div>
-              <span style="font-size:12px;color:var(--ink-3)">Chấp nhận từ đồng nghĩa · <code class="mono">Enter</code> kiểm tra / tiếp</span>
+              <span style="font-size:12px;color:var(--ink-3)">Chấp nhận từ đồng nghĩa<span class="kbd-only-hint"> · <code class="mono">Enter</code> kiểm tra / tiếp</span></span>
             </div>
 
             <div id="clz-feedback" style="text-align:center;display:none"></div>
@@ -2746,26 +2866,30 @@
 
           <!-- Dedicated Horizontal Pill Audio Dock (Reference Image 2) -->
           <div class="fc-audio-dock" role="toolbar" aria-label="Điều khiển âm thanh">
-            <div class="accent-toggle" role="group" aria-label="Chọn giọng Anh hoặc Mỹ">
-              <button type="button" class="accent-opt active" data-accent="en-US">US</button>
-              <button type="button" class="accent-opt" data-accent="en-GB">UK</button>
+            <div class="fc-dock-group fc-dock-group-top">
+              <div class="accent-toggle" role="group" aria-label="Chọn giọng Anh hoặc Mỹ">
+                <button type="button" class="accent-opt active" data-accent="en-US">US</button>
+                <button type="button" class="accent-opt" data-accent="en-GB">UK</button>
+              </div>
+              <span class="fc-dock-divider" aria-hidden="true"></span>
+              <div class="speed-control" role="group" aria-label="Tốc độ phát âm">
+                <button type="button" class="speed-opt" data-speech-rate="0.75">0.75×</button>
+                <button type="button" class="speed-opt" data-speech-rate="0.9">0.9×</button>
+                <button type="button" class="speed-opt active" data-speech-rate="1">1×</button>
+                <button type="button" class="speed-opt" data-speech-rate="1.15">1.15×</button>
+              </div>
             </div>
             <span class="fc-dock-divider" aria-hidden="true"></span>
-            <div class="speed-control" role="group" aria-label="Tốc độ phát âm">
-              <button type="button" class="speed-opt" data-speech-rate="0.75">0.75×</button>
-              <button type="button" class="speed-opt" data-speech-rate="0.9">0.9×</button>
-              <button type="button" class="speed-opt active" data-speech-rate="1">1×</button>
-              <button type="button" class="speed-opt" data-speech-rate="1.15">1.15×</button>
+            <div class="fc-dock-group fc-dock-group-actions">
+              <button type="button" class="btn btn-sm" id="btn-dock-speak-word" style="min-height:32px;padding:4px 11px;border-radius:var(--r-pill)" title="Nghe từ đơn (phím A)">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>Nghe từ</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="btn-dock-speak-example" style="min-height:32px;padding:4px 11px;border-radius:var(--r-pill)" title="Đọc cả câu ví dụ dài">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span>Đọc câu</span>
+              </button>
             </div>
-            <span class="fc-dock-divider" aria-hidden="true"></span>
-            <button type="button" class="btn btn-sm" id="btn-dock-speak-word" style="min-height:32px;padding:4px 11px;border-radius:var(--r-pill)" title="Nghe từ đơn (phím A)">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              <span>Nghe từ</span>
-            </button>
-            <button type="button" class="btn btn-sm" id="btn-dock-speak-example" style="min-height:32px;padding:4px 11px;border-radius:var(--r-pill)" title="Đọc cả câu ví dụ dài">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-              <span>Đọc câu</span>
-            </button>
           </div>
 
           <!-- Word-Level SM-2 Rating Bar + Navigation -->
@@ -2773,13 +2897,13 @@
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
                 <span style="font-size:13.5px;font-weight:700;color:var(--ink-1)">Chấm mức độ nhớ (SM-2 tự giãn &amp; lưu tự động):</span>
-                <span class="mono" style="font-size:12px;color:var(--ink-3)">Phím tắt: 1 · 2 · 3 · 4 · 5</span>
+                <span class="mono kbd-only-hint" style="font-size:12px;color:var(--ink-3)">Phím tắt: 1 · 2 · 3 · 4 · 5</span>
               </div>
               <div class="undo-bar" id="studio-undo-bar">
                 <span id="studio-undo-text">Vừa chấm từ</span>
                 <button type="button" class="btn btn-sm" data-action="undo-srs" style="min-height:32px;padding:4px 10px;font-size:12px">
                   <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-                  <span>Hoàn tác (Ctrl+Z)</span>
+                  <span>Hoàn tác<span class="kbd-only-hint"> (Ctrl+Z)</span></span>
                 </button>
               </div>
               <div class="srs-bar-v2" id="word-srs-bar"></div>
@@ -5556,10 +5680,10 @@
           suggestedRate = ok ? 'good' : 'again';
           sqFb.style.display = 'block';
           sqFb.innerHTML = ok
-            ? `<span class="quiz-feedback-pill badge-sage">${SVG_ICONS.check} Chính xác! Nhấn Enter để tiếp tục</span>`
+            ? `<span class="quiz-feedback-pill badge-sage">${SVG_ICONS.check} Chính xác!<span class="kbd-only-hint"> Nhấn Enter để tiếp tục</span></span>`
             : isIdkQuiz
-              ? `<span class="quiz-feedback-pill badge-peach">${SVG_ICONS.x} Đã hiện đáp án đúng — xếp ôn lại sớm. Nhấn Enter để câu tiếp</span>`
-              : `<span class="quiz-feedback-pill badge-peach">${SVG_ICONS.x} Chưa đúng — đã xếp ôn lại sớm. Nhấn Enter để câu tiếp</span>`;
+              ? `<span class="quiz-feedback-pill badge-peach">${SVG_ICONS.x} Đã hiện đáp án đúng — xếp ôn lại sớm<span class="kbd-only-hint">. Nhấn Enter để câu tiếp</span></span>`
+              : `<span class="quiz-feedback-pill badge-peach">${SVG_ICONS.x} Chưa đúng — đã xếp ôn lại sớm<span class="kbd-only-hint">. Nhấn Enter để câu tiếp</span></span>`;
           sqDetail.style.display = 'flex';
           document.getElementById('sq-syn-row').style.display = hideSyn ? 'none' : '';
           document.getElementById('sq-syn-label').textContent = synTitleText;
@@ -5733,31 +5857,39 @@
       if (indexedCards.length === 0) {
         listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--ink-3);padding:20px;font-size:13.5px">Không có từ nào khớp bộ lọc hiện tại.</div>`;
       } else {
+        const shortStatusBadges = {
+          new: ['Mới', 'badge-neutral'],
+          learning: ['Đang học', 'badge-peach'],
+          review: ['Đang ôn', 'badge-sky'],
+          mastered: ['Nhớ sâu', 'badge-sage']
+        };
         listEl.innerHTML = indexedCards.map(({ c, idx }) => {
           const p = appState.wordProgress[c.id] || createDefaultWordProgress();
-          const [lb, cls] = statusBadges[p.status] || statusBadges.new;
+          const [lb, cls] = shortStatusBadges[p.status] || shortStatusBadges.new;
           const dueNote = p.dueDate ? ` · ${formatDateVN(p.dueDate)}` : '';
           const starred = isCardStarred(c.id);
           return `
             <div class="word-row ${idx === fcIndex ? 'active-card' : ''}" data-jump-card="${idx}">
-              <div style="min-width:0;flex:1">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                  <strong style="font-size:15px">${idx + 1}. ${escapeHtml(c.word)}</strong>
-                  ${c.pos ? `<span class="badge badge-neutral" style="font-size:11px">${escapeHtml(c.pos)}</span>` : ''}
-                  ${c.ipa ? `<span class="mono" style="font-size:12px;color:var(--ink-3)">${escapeHtml(c.ipa)}</span>` : ''}
+              <div class="word-row-head">
+                <strong class="word-row-term">${idx + 1}. ${escapeHtml(c.word)}</strong>
+                <div class="word-row-actions">
+                  <span class="badge ${cls} mono word-row-status">${lb}${dueNote}</span>
+                  <button type="button" class="star-btn${starred ? ' is-starred' : ''}" data-toggle-star="${escapeHtml(c.id)}" aria-label="${starred ? 'Bỏ sao' : 'Gắn sao'} ${escapeHtml(c.word)}" aria-pressed="${starred}" title="${starred ? 'Bỏ sao' : 'Gắn sao'}">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-sm" data-speak-text="${escapeHtml(c.word)}" aria-label="Phát âm ${escapeHtml(c.word)}" title="Phát âm">${SVG_ICONS.speaker}</button>
                 </div>
-                <div class="blur-target">
-                  <div style="font-size:14px;color:var(--ink-2);margin-top:4px">${escapeHtml(c.meaning)}</div>
-                  ${c.synonyms ? `<div style="font-size:12.5px;color:var(--lavender-ink);margin-top:4px">Đồng nghĩa: ${escapeHtml(c.synonyms)}</div>` : ''}
-                </div>
-                ${c.example ? `<div style="font-size:12.5px;color:var(--ink-3);margin-top:3px;font-style:italic">“${escapeHtml(c.example)}”</div>` : ''}
               </div>
-              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-                <span class="badge ${cls} mono" style="font-size:11px">${lb}${dueNote}</span>
-                <button type="button" class="star-btn${starred ? ' is-starred' : ''}" data-toggle-star="${escapeHtml(c.id)}" aria-label="${starred ? 'Bỏ sao' : 'Gắn sao'} ${escapeHtml(c.word)}" aria-pressed="${starred}" title="${starred ? 'Bỏ sao' : 'Gắn sao'}">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </button>
-                <button type="button" class="btn btn-sm" data-speak-text="${escapeHtml(c.word)}" aria-label="Phát âm ${escapeHtml(c.word)}" title="Phát âm">${SVG_ICONS.speaker}</button>
+              <div class="word-row-body">
+                ${(c.pos || c.ipa) ? `<div class="word-row-meta">
+                  ${c.pos ? `<span class="badge badge-neutral" style="font-size:11px">${escapeHtml(c.pos)}</span>` : ''}
+                  ${c.ipa ? `<span class="mono word-row-ipa">${escapeHtml(c.ipa)}</span>` : ''}
+                </div>` : ''}
+                <div class="blur-target">
+                  <div class="word-row-meaning">${escapeHtml(c.meaning)}</div>
+                  ${c.synonyms ? `<div class="word-row-syn">Đồng nghĩa: ${escapeHtml(c.synonyms)}</div>` : ''}
+                </div>
+                ${c.example ? `<div class="word-row-ex">“${escapeHtml(c.example)}”</div>` : ''}
               </div>
             </div>
           `;
