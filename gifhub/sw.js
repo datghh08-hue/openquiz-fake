@@ -1,4 +1,4 @@
-const CACHE_NAME = 'openquiz-srs-ghpages-v1';
+const CACHE_NAME = 'openquiz-srs-pwa-v2-p2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -22,22 +22,34 @@ self.addEventListener('activate', event => {
   );
 });
 
+// Stale-While-Revalidate for same-origin static assets (instant open from cache,
+// silent background refresh for the next load). Never caches cross-origin API/Sheet calls.
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  const reqUrl = new URL(event.request.url);
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  let reqUrl;
+  try { reqUrl = new URL(req.url); } catch (e) { return; }
   if (reqUrl.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        if (response && response.status === 200) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
+    caches.open(CACHE_NAME).then(cache =>
+      cache.match(req).then(cached => {
+        const networkFetch = fetch(req)
+          .then(response => {
+            if (response && response.status === 200 && response.type === 'basic') {
+              cache.put(req, response.clone()).catch(() => {});
+            }
+            return response;
+          })
+          .catch(() => cached || (req.mode === 'navigate' ? cache.match('./index.html') : undefined));
+
+        if (cached) {
+          event.waitUntil(networkFetch.catch(() => {}));
+          return cached;
         }
-        return response;
+        return networkFetch;
       })
-      .catch(() =>
-        caches.match(event.request).then(res => res || caches.match('./index.html'))
-      )
+    )
   );
 });

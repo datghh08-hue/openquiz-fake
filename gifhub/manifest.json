@@ -1,15 +1,10 @@
 {
-  "id": "./",
   "name": "OpenQuiz SRS Studio",
   "short_name": "OpenQuiz SRS",
-  "description": "Ứng dụng học lặp lại ngắt quãng cá nhân (SM-2 theo từ, 5 lộ trình, Reading song ngữ).",
+  "description": "Ứng dụng lặp lại ngắt quãng SM-2 theo từng từ vựng, 5 lộ trình & Reading song ngữ của Đại Quốc.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
   "orientation": "portrait-primary",
   "background_color": "#FAF6EE",
   "theme_color": "#2E4A3E",
@@ -19,25 +14,13 @@
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
