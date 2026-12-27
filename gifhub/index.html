@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="theme-color" id="meta-theme-color" content="#F7F8FC" />
+  <meta name="theme-color" id="meta-theme-color" content="#F3F6F9" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -21,7 +21,7 @@
         var resolved = dark ? 'dark' : 'light';
         document.documentElement.dataset.theme = resolved;
         var m = document.getElementById('meta-theme-color');
-        if (m) m.setAttribute('content', dark ? '#0B0D12' : '#F7F8FC');
+        if (m) m.setAttribute('content', dark ? '#0E1F2E' : '#F3F6F9');
       } catch (e) {}
     })();
   </script>
@@ -31,88 +31,86 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     /* =========================================================================
-       APPLE HIG × UI-UX-PRO-MAX DESIGN SYSTEM (Indigo + Emerald Studio)
-       Clean Obsidian Dark (#0B0D12 / #141821) & Crisp Alabaster Light (#F7F8FC / #FFFFFF)
-       All color variables centralized in :root & [data-theme="dark"] for easy tuning.
+       CLEAN MINIMALIST OCEAN / SLATE DESIGN SYSTEM (Airy, Zero Box-in-Box)
+       Dark: #0E1F2E / #172D40 · Light: #F3F6F9 / #FFFFFF
        ========================================================================= */
     :root,
     [data-theme="light"] {
       color-scheme: light;
 
-      /* Neutral Canvas & Layered Surfaces */
-      --bg-1: #F7F8FC;
-      --bg-2: #EFF1F8;
+      /* Calm Airy Neutral Canvas & Soft Layered Surfaces */
+      --bg-1: #F3F6F9;
+      --bg-2: #EAEFF4;
       --surface-1: #FFFFFF;
-      --surface-2: #F2F4F9;
-      --surface-3: #E4E8F1;
+      --surface-2: #EEF3F7;
+      --surface-3: #E2E9F0;
 
-      /* Apple Frosted Vibrancy Glass */
-      --glass-bg: rgba(247, 248, 252, 0.82);
-      --glass-elevated: rgba(255, 255, 255, 0.92);
-      --glass-modal: rgba(15, 23, 42, 0.36);
+      /* Soft Translucent Glass */
+      --glass-bg: rgba(243, 246, 249, 0.86);
+      --glass-elevated: rgba(255, 255, 255, 0.94);
+      --glass-modal: rgba(15, 35, 54, 0.36);
 
-      /* Hairline Borders & Specular Top Highlight */
-      --border: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.14);
+      /* Whisper-Light Borders (Separation via Surface Contrast, Not Wireframes) */
+      --border: rgba(15, 35, 54, 0.06);
+      --border-strong: rgba(15, 35, 54, 0.11);
       --specular: rgba(255, 255, 255, 0.95);
 
-      /* Slate Ink Typography (WCAG AA/AAA verified) */
-      --ink-1: #0F172A;
-      --ink-2: #475569;
-      --ink-3: #5B6B80;
+      /* Crisp High-Contrast Ink (WCAG AA/AAA) */
+      --ink-1: #0F2336;
+      --ink-2: #4A6075;
+      --ink-3: #647B91;
 
-      /* Primary Accent: Refined Indigo + Success Emerald */
-      --cta-bg: #4F46E5;
-      --cta-hover: #4338CA;
+      /* Primary Accent: Calm Ocean Blue + Emerald */
+      --cta-bg: #0284C7;
+      --cta-hover: #0369A1;
       --cta-ink: #FFFFFF;
       --accent-lily: #E11D48;
       --accent-lily-soft: rgba(225, 29, 72, 0.10);
       --accent-iris: #4F46E5;
       --accent-pine: #059669;
 
-      /* 5-Tier Apple Storage-Style Memory Progression (Quiet Slate → Rose → Amber → Indigo → Emerald) */
-      --mem-1-bg: #DCE2EE; --mem-1-ink: #475569;
-      --mem-2-bg: #E11D48; --mem-2-ink: #E11D48;
+      /* 5-Tier Memory Progression */
+      --mem-1-bg: #D5E0EA; --mem-1-ink: #4A6075;
+      --mem-2-bg: #E11D48; --mem-2-ink: #BE123C;
       --mem-3-bg: #D97706; --mem-3-ink: #B45309;
-      --mem-4-bg: #4F46E5; --mem-4-ink: #4338CA;
+      --mem-4-bg: #0284C7; --mem-4-ink: #0369A1;
       --mem-5-bg: #059669; --mem-5-ink: #047857;
 
-      /* Semantic Tints for Badges, Alerts & 5-Level SRS Pills */
+      /* Soft Semantic Tints */
       --peach-bg: #FFF1F2;
-      --peach-border: rgba(190, 18, 60, 0.22);
+      --peach-border: rgba(190, 18, 60, 0.16);
       --peach-ink: #BE123C;
 
       --honey-bg: #FFFBEB;
-      --honey-border: rgba(180, 83, 9, 0.22);
+      --honey-border: rgba(180, 83, 9, 0.16);
       --honey-ink: #B45309;
 
       --lavender-bg: #EEF2FF;
-      --lavender-border: rgba(67, 56, 202, 0.22);
+      --lavender-border: rgba(67, 56, 202, 0.16);
       --lavender-ink: #4338CA;
 
       --sage-bg: #ECFDF5;
-      --sage-border: rgba(4, 120, 87, 0.22);
+      --sage-border: rgba(4, 120, 87, 0.16);
       --sage-ink: #047857;
 
-      --sky-bg: #F0F9FF;
-      --sky-border: rgba(3, 105, 161, 0.22);
+      --sky-bg: #E0F2FE;
+      --sky-border: rgba(2, 132, 199, 0.18);
       --sky-ink: #0369A1;
 
-      /* Ultra-Subtle Ambient Indigo/Emerald Glow */
-      --wash-1: rgba(79, 70, 229, 0.045);
-      --wash-2: rgba(5, 150, 105, 0.035);
-      --wash-3: rgba(14, 165, 233, 0.03);
+      --wash-1: rgba(2, 132, 199, 0.035);
+      --wash-2: rgba(5, 150, 105, 0.025);
+      --wash-3: rgba(99, 102, 241, 0.02);
 
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.025);
-      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
-      --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.18), 0 4px 16px rgba(15, 23, 42, 0.08);
-      --shadow-cta: 0 4px 14px rgba(79, 70, 229, 0.28);
+      --shadow-xs: 0 1px 2px rgba(15, 35, 54, 0.03);
+      --shadow-sm: 0 2px 10px rgba(15, 35, 54, 0.035);
+      --shadow-card: 0 8px 28px rgba(15, 35, 54, 0.05);
+      --shadow-modal: 0 24px 60px rgba(15, 35, 54, 0.18);
+      --shadow-cta: 0 6px 18px rgba(2, 132, 199, 0.24);
 
-      --r-outer: 22px;
-      --r-card: 18px;
-      --r-inner: 14px;
-      --r-sm: 10px;
+      --r-outer: 24px;
+      --r-card: 22px;
+      --r-inner: 16px;
+      --r-sm: 12px;
       --r-pill: 9999px;
 
       --font-serif: 'Newsreader', 'Be Vietnam Pro', Georgia, serif;
@@ -128,69 +126,69 @@
     [data-theme="dark"] {
       color-scheme: dark;
 
-      /* True Apple / Linear Obsidian Slate (zero muddy green) */
-      --bg-1: #0B0D12;
-      --bg-2: #11141C;
-      --surface-1: #141821;
-      --surface-2: #1C212E;
-      --surface-3: #262D3E;
+      /* Calm Deep Ocean Night (#0E1F2E canvas, #172D40 floating cards — zero harsh borders) */
+      --bg-1: #0E1F2E;
+      --bg-2: #122638;
+      --surface-1: #172D40;
+      --surface-2: #1D374D;
+      --surface-3: #25445E;
 
-      --glass-bg: rgba(11, 13, 18, 0.80);
-      --glass-elevated: rgba(20, 24, 33, 0.90);
-      --glass-modal: rgba(0, 0, 0, 0.68);
+      --glass-bg: rgba(14, 31, 46, 0.86);
+      --glass-elevated: rgba(23, 45, 64, 0.94);
+      --glass-modal: rgba(6, 15, 23, 0.72);
 
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --specular: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.055);
+      --border-strong: rgba(255, 255, 255, 0.10);
+      --specular: rgba(255, 255, 255, 0.045);
 
-      --ink-1: #F5F7FA;
-      --ink-2: #A6B0C3;
-      --ink-3: #8692AA;
+      --ink-1: #F2F7FB;
+      --ink-2: #B2C6D8;
+      --ink-3: #839EB5;
 
-      --cta-bg: #5B5FE8;
-      --cta-hover: #6D71F0;
-      --cta-ink: #FFFFFF;
+      --cta-bg: #38BDF8;
+      --cta-hover: #7DD3FC;
+      --cta-ink: #071826;
       --accent-lily: #FB7185;
       --accent-lily-soft: rgba(251, 113, 133, 0.14);
       --accent-iris: #818CF8;
       --accent-pine: #34D399;
 
-      /* 5-Tier Crisp Dark Progression (Quiet Slate → Rose → Amber → Indigo → Emerald) */
-      --mem-1-bg: #2A3142; --mem-1-ink: #94A3B8;
+      /* 5-Tier Crisp Dark Progression */
+      --mem-1-bg: #294660; --mem-1-ink: #A3BCCE;
       --mem-2-bg: #F43F5E; --mem-2-ink: #FDA4AF;
       --mem-3-bg: #F59E0B; --mem-3-ink: #FCD34D;
-      --mem-4-bg: #6366F1; --mem-4-ink: #A5B4FC;
+      --mem-4-bg: #38BDF8; --mem-4-ink: #7DD3FC;
       --mem-5-bg: #10B981; --mem-5-ink: #6EE7B7;
 
-      --peach-bg: rgba(244, 63, 94, 0.13);
-      --peach-border: rgba(251, 113, 133, 0.28);
+      --peach-bg: rgba(244, 63, 94, 0.14);
+      --peach-border: rgba(251, 113, 133, 0.20);
       --peach-ink: #FDA4AF;
 
-      --honey-bg: rgba(245, 158, 11, 0.13);
-      --honey-border: rgba(251, 191, 36, 0.28);
+      --honey-bg: rgba(245, 158, 11, 0.14);
+      --honey-border: rgba(251, 191, 36, 0.20);
       --honey-ink: #FCD34D;
 
-      --lavender-bg: rgba(99, 102, 241, 0.15);
-      --lavender-border: rgba(129, 140, 248, 0.30);
+      --lavender-bg: rgba(129, 140, 248, 0.16);
+      --lavender-border: rgba(129, 140, 248, 0.22);
       --lavender-ink: #A5B4FC;
 
-      --sage-bg: rgba(16, 185, 129, 0.13);
-      --sage-border: rgba(52, 211, 153, 0.28);
+      --sage-bg: rgba(16, 185, 129, 0.14);
+      --sage-border: rgba(52, 211, 153, 0.22);
       --sage-ink: #6EE7B7;
 
-      --sky-bg: rgba(14, 165, 233, 0.13);
-      --sky-border: rgba(56, 189, 248, 0.28);
+      --sky-bg: rgba(56, 189, 248, 0.15);
+      --sky-border: rgba(56, 189, 248, 0.22);
       --sky-ink: #7DD3FC;
 
-      --wash-1: rgba(99, 102, 241, 0.09);
-      --wash-2: rgba(16, 185, 129, 0.045);
-      --wash-3: rgba(244, 63, 94, 0.035);
+      --wash-1: rgba(56, 189, 248, 0.055);
+      --wash-2: rgba(16, 185, 129, 0.035);
+      --wash-3: rgba(129, 140, 248, 0.03);
 
-      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.32);
-      --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.72);
-      --shadow-cta: 0 4px 18px rgba(91, 95, 232, 0.35);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.20);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.28);
+      --shadow-modal: 0 28px 68px rgba(0, 0, 0, 0.62);
+      --shadow-cta: 0 8px 22px rgba(56, 189, 248, 0.25);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -2334,6 +2332,371 @@
       .toast-container { left: 16px; right: 16px; }
     }
 
+    /* =========================================================================
+       CLEAN AIRY OVERHAUL — NO BOX-IN-BOX, SOFT SURFACE ELEVATION
+       ========================================================================= */
+    .card, .card-band, .reading-map-card, .goal-heatmap-wrap, .hero-main,
+    .kpi-overview, .due-hero-banner, .studio-quiz-card, .cloze-card,
+    .session-summary-card, .deck-item, .word-row {
+      border: none;
+      background: var(--surface-1);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card, .card-band, .reading-map-card, .goal-heatmap-wrap, .hero-main, .kpi-overview {
+      padding: 20px;
+    }
+    .kpi-box {
+      border: none;
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .flashcard-face, .studio-quiz-card, .cloze-card {
+      border: none;
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .fc-unlocked-box {
+      border: none;
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .fc-syn-row, .fc-example-row {
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+    .fc-audio-dock {
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      margin: 2px auto 14px;
+      padding: 4px 0;
+    }
+    .oq-controls {
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 8px 4px 0 !important;
+      gap: 16px;
+    }
+    .oq-nav-row { border-top: none !important; padding-top: 6px !important; }
+    .accent-toggle, .speed-control, .seg-control {
+      border: none;
+      background: var(--surface-2);
+    }
+    .path-pill {
+      border: none;
+      background: var(--surface-1);
+      box-shadow: var(--shadow-xs);
+    }
+    .path-pill.active {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+    }
+    .filter-bar .text-input, .filter-bar .select-input, #studio-deck-select, #select-card-order {
+      border: none;
+      background: var(--surface-1);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* TODAY CLEAN HUB (Minimalist CTA + 4 Stacked Cards) */
+    .today-clean-hero {
+      max-width: 780px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 4px 2px 0;
+    }
+    .today-clean-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .today-clean-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.02em;
+    }
+    .today-clean-title {
+      margin: 0;
+      font-size: clamp(24px, 4.5vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink-1);
+    }
+    .today-clean-cta {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 20px;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-cta);
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-fade);
+      touch-action: manipulation;
+    }
+    .today-clean-cta:hover { background: var(--cta-hover); transform: translateY(-1px); }
+    .today-clean-cta:active { transform: scale(0.985); }
+
+    .clean-hub-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .clean-hub-card {
+      width: 100%;
+      border: none;
+      background: var(--surface-1);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-fade);
+      touch-action: manipulation;
+    }
+    .clean-hub-card:hover { background: var(--surface-2); transform: translateY(-1px); }
+    .clean-hub-card:active { transform: scale(0.99); }
+    .clean-hub-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hub-icon-sky { background: var(--sky-bg); color: var(--sky-ink); }
+    .hub-icon-sage { background: var(--sage-bg); color: var(--sage-ink); }
+    .hub-icon-lavender { background: var(--lavender-bg); color: var(--lavender-ink); }
+    .hub-icon-honey { background: var(--honey-bg); color: var(--honey-ink); }
+    .clean-hub-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .clean-hub-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-1);
+    }
+    .clean-hub-sub {
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .clean-hub-chevron {
+      color: var(--ink-3);
+      flex-shrink: 0;
+      transition: transform var(--dur-fast) var(--ease-spring);
+    }
+    .clean-hub-card[aria-expanded="true"] .clean-hub-chevron {
+      transform: rotate(90deg);
+    }
+    .clean-hub-panel {
+      display: none;
+      margin-top: -6px;
+      padding: 0 2px 4px;
+    }
+    .clean-hub-panel.open { display: flex; flex-direction: column; gap: 14px; }
+
+    /* LIBRARY CLEAN BANNER & HORIZONTAL DECK ROWS */
+    .lib-path-banner {
+      background: var(--surface-1);
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lib-path-banner-title {
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--ink-1);
+      line-height: 1.25;
+    }
+    .lib-path-banner-meta {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-top: 3px;
+    }
+    .library-grid.clean-deck-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .library-grid.clean-deck-list { grid-template-columns: 1fr; }
+    }
+    .deck-row-clean {
+      width: 100%;
+      border: none;
+      background: var(--surface-1);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-fade);
+      touch-action: manipulation;
+    }
+    .deck-row-clean:hover { background: var(--surface-2); transform: translateY(-1px); }
+    .deck-row-clean:active { transform: scale(0.99); }
+    .deck-icon-tile {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .deck-row-clean-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .deck-row-clean-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .deck-row-clean-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .deck-row-clean-due {
+      color: var(--peach-ink);
+      font-weight: 600;
+    }
+    .deck-row-clean-chevron {
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    /* STUDIO WORD LIST COLLAPSIBLE TOGGLE */
+    .word-list-toggle-bar {
+      max-width: 760px;
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-word-list-toggle {
+      min-height: 44px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 999px;
+      background: var(--surface-1);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--dur-fast) var(--ease-fade);
+      touch-action: manipulation;
+    }
+    .btn-word-list-toggle:hover { background: var(--surface-2); }
+    .word-list-grid.collapsible-list { display: none; margin-top: 14px; }
+    .word-list-grid.collapsible-list.open { display: flex; }
+
+    /* FLOATING 4-SECOND UNDO TOAST */
+    .undo-bar { display: none !important; }
+    .undo-floating-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      z-index: 90;
+      background: var(--surface-1);
+      color: var(--ink-1);
+      border-radius: 999px;
+      padding: 8px 10px 8px 18px;
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: calc(100vw - 28px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 220ms var(--ease-spring);
+    }
+    .undo-floating-toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+    .undo-floating-toast .undo-toast-btn {
+      border: none;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (min-width: 821px) {
+      .undo-floating-toast { bottom: 26px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -2397,142 +2760,38 @@
     </header>
 
     <main class="main-container">
-      <!-- VIEW 1: HÔM NAY -->
+      <!-- VIEW 1: HÔM NAY (Clean Minimalist Hub) -->
       <section id="view-today" class="view-section active" aria-label="Bảng điều khiển hôm nay">
-        <div class="due-hero-banner" id="due-hero-banner">
-          <div class="due-hero-left">
-            <div class="due-hero-eyebrow">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span>Hàng đợi SRS · <span class="mono" id="today-date-label"></span></span>
-            </div>
-            <h1 class="due-hero-title" id="due-banner-title">Chưa có từ đến hạn hôm nay</h1>
-            <p class="due-hero-sub">Ôn tập theo Spaced Repetition để duy trì trí nhớ dài hạn.</p>
-            <div class="due-hero-chips" id="due-banner-chips"></div>
-            <div class="due-hero-meta" id="due-banner-meta">Dự kiến: ~2 phút · 3.823 từ trong kho</div>
+        <div class="today-clean-hero" id="due-hero-banner">
+          <div class="today-clean-head">
+            <div class="today-clean-date mono" id="today-date-label"></div>
+            <h1 class="today-clean-title" id="due-banner-title">Chưa có từ đến hạn hôm nay</h1>
+            <div id="due-banner-meta" style="font-size:13.5px;color:var(--ink-2)">3.823 từ sẵn sàng ôn tập</div>
+            <div id="due-banner-chips" style="display:none"></div>
           </div>
-          <button type="button" class="due-hero-cta" id="btn-one-tap-start">
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-            <span>Vào ôn ngay</span>
+          <button type="button" class="today-clean-cta" id="btn-one-tap-start">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Ôn ngay</span>
           </button>
         </div>
 
-        <div class="kpi-overview">
-          <div class="kpi-overview-top">
-            <div class="kpi-overview-title">Tổng quan tiến độ &amp; 5 tầng độ nhớ</div>
-            <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--ink-2)">
-              <span>Đã khởi động</span>
-              <span class="mono" id="daily-progress-text">0%</span>
-            </div>
-          </div>
-          <div class="kpi-grid">
-            <div class="kpi-box">
-              <div class="kpi-label"><span class="kpi-dot kpi-dot-peach" aria-hidden="true"></span>Từ đến hạn hôm nay</div>
-              <div class="kpi-value" id="kpi-due-words">0</div>
-              <div class="kpi-sub">Gom từ mọi bộ thẻ</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-label"><span class="kpi-dot kpi-dot-sage" aria-hidden="true"></span>Từ đã ôn hôm nay</div>
-              <div class="kpi-value" id="kpi-reviewed-today">0</div>
-              <div class="kpi-sub" id="kpi-streak-sub">Chuỗi: 0 ngày</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-label"><span class="kpi-dot kpi-dot-sky" aria-hidden="true"></span>Kho từ đã nạp</div>
-              <div class="kpi-value" id="kpi-loaded-words">0</div>
-              <div class="kpi-sub">Đang tính dữ liệu...</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-label"><span class="kpi-dot kpi-dot-lavender" aria-hidden="true"></span>Từ nhớ sâu (≥14 ngày)</div>
-              <div class="kpi-value" id="kpi-mastered-words">0</div>
-              <div class="kpi-sub">Mục tiêu: 3.823+ từ</div>
-            </div>
-          </div>
-          <div class="progress-track" style="display:none">
-            <div class="progress-fill" id="daily-progress-bar" style="width:0%"></div>
-          </div>
-          <div class="memory-bar-wrap">
-            <div class="memory-bar-track" id="memory-bar-track" aria-label="Tỷ lệ 5 tầng độ nhớ"></div>
-            <div class="memory-bar-legend" id="memory-bar-legend"></div>
-          </div>
-        </div>
-
-        <div class="hero-grid">
-          <div class="hero-main">
-            <div class="hero-top-row">
-              <div class="hero-eyebrow">
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span>Ôn nhanh trong ngày</span>
-              </div>
-              <div class="seg-control" id="qt-mode-seg" role="tablist" aria-label="Chế độ ôn nhanh">
-                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-qt-mode="flip">Lật nhanh</button>
-                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-qt-mode="quiz">Quiz 4 đáp án</button>
-              </div>
-            </div>
-
-            <div class="hero-sub-controls">
-              <span class="badge badge-neutral" id="qt-deck-badge">Chủ đề</span>
-              <div style="display:flex;align-items:center;gap:6px">
-                <button type="button" class="btn btn-sm" id="btn-qt-speak" aria-label="Phát âm từ đang ôn" title="Phát âm từ đang ôn">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                  <span>Đọc</span>
-                </button>
-                <button type="button" class="btn btn-sm" id="btn-qt-skip" title="Đổi từ ngẫu nhiên khác">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-                  <span>Đổi từ</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="quick-test-box" id="quick-test-card" tabindex="0" role="button" aria-label="Chạm để xem nghĩa và đồng nghĩa của từ ngẫu nhiên">
-              <div class="qt-word" id="qt-word">—</div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center">
-                <span class="badge badge-sage" id="qt-pos">noun</span>
-                <span class="fc-ipa" id="qt-ipa"></span>
-              </div>
-              <div id="qt-hint" style="font-size:13px;color:var(--ink-3);margin-top:2px">Chạm vào thẻ để hiện nghĩa &amp; từ đồng nghĩa</div>
-              <div class="quiz-options" id="qt-quiz-options" style="display:none"></div>
-              <div id="qt-quiz-feedback" style="display:none"></div>
-              <div class="qt-answer" id="qt-answer">
-                <div class="qt-meaning" id="qt-meaning"></div>
-                <div class="qt-syn" id="qt-synonyms" style="display:none"></div>
-                <div id="qt-example-wrap" style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;text-align:left;display:none">
-                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
-                    <div style="flex:1;min-width:0">
-                      <div class="qt-ex" id="qt-example" style="font-weight:500"></div>
-                      <div id="qt-example-vi" style="font-size:13px;color:var(--ink-2);margin-top:4px"></div>
-                    </div>
-                    <button type="button" class="btn btn-sm" id="btn-qt-speak-ex" aria-label="Đọc câu mẫu" title="Đọc câu mẫu" style="min-height:36px;padding:6px 10px;flex-shrink:0">
-                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="undo-bar" id="qt-undo-bar">
-                <span id="qt-undo-text">Vừa chấm từ</span>
-                <button type="button" class="btn btn-sm" data-action="undo-srs" style="min-height:32px;padding:4px 10px;font-size:12px">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-                  <span>Hoàn tác</span>
-                </button>
-              </div>
-              <div class="srs-bar" id="qt-srs-bar"></div>
-              <div class="hero-actions">
-                <div class="daily-stepper">
-                  <label for="new-per-day-val">Gợi ý bộ mới/ngày:</label>
-                  <button type="button" class="stepper-btn" id="btn-dec-new" aria-label="Giảm số bộ mới mỗi ngày">−</button>
-                  <span class="mono" id="new-per-day-val" style="min-width:20px;text-align:center;font-weight:700;font-size:13.5px">2</span>
-                  <button type="button" class="stepper-btn" id="btn-inc-new" aria-label="Tăng số bộ mới mỗi ngày">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-5" style="display:flex;flex-direction:column;gap:18px">
+        <div class="clean-hub-list">
+          <!-- CARD 1: Tiến độ hôm nay -->
+          <button type="button" class="clean-hub-card" data-hub-toggle="hub-panel-progress" aria-expanded="false" aria-controls="hub-panel-progress">
+            <span class="clean-hub-icon hub-icon-sky" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span class="clean-hub-text">
+              <span class="clean-hub-title">Tiến độ hôm nay</span>
+              <span class="clean-hub-sub" id="hub-progress-sub">0 / 20 từ · Chuỗi 0 ngày</span>
+            </span>
+            <svg class="icon clean-hub-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="clean-hub-panel" id="hub-panel-progress">
             <div class="goal-heatmap-wrap">
               <div class="goal-head">
                 <div style="font-size:14.5px;font-weight:700;color:var(--ink-1)">Mục tiêu ngày</div>
-                <div class="daily-stepper" style="min-height:34px;padding:3px 8px 3px 10px">
+                <div class="daily-stepper" style="min-height:34px;padding:3px 8px 3px 10px;border:none;background:var(--surface-2)">
                   <button type="button" class="stepper-btn" id="btn-dec-goal" style="width:26px;height:26px" aria-label="Giảm mục tiêu từ mỗi ngày">−</button>
                   <span class="mono" id="daily-goal-val" style="min-width:24px;text-align:center;font-weight:700;font-size:12.5px">20</span>
                   <button type="button" class="stepper-btn" id="btn-inc-goal" style="width:26px;height:26px" aria-label="Tăng mục tiêu từ mỗi ngày">+</button>
@@ -2555,7 +2814,7 @@
                   <div class="progress-track" style="height:6px;margin-top:4px"><div class="progress-fill" id="goal-progress-bar" style="width:0%"></div></div>
                 </div>
               </div>
-              <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:10px">
+              <div style="padding-top:12px;display:flex;flex-direction:column;gap:10px">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
                   <span style="font-size:13.5px;font-weight:700;color:var(--ink-1)" id="heatmap-streak-summary">Chuỗi: 0 ngày</span>
                   <span style="font-size:11.5px;color:var(--ink-3)">30 ngày gần nhất</span>
@@ -2567,47 +2826,155 @@
                 </div>
               </div>
             </div>
+          </div>
 
-            <div class="card" style="padding:20px">
-              <div class="section-head" style="margin-bottom:10px">
-                <div>
-                  <h2 class="section-title" style="font-size:18px">Dự báo 7 ngày tới</h2>
-                  <div class="section-sub">Lịch SM-2 từng từ vựng</div>
+          <!-- CARD 2: Ôn tập & 5 tầng độ nhớ -->
+          <button type="button" class="clean-hub-card" data-hub-toggle="hub-panel-memory" aria-expanded="false" aria-controls="hub-panel-memory">
+            <span class="clean-hub-icon hub-icon-sage" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            </span>
+            <span class="clean-hub-text">
+              <span class="clean-hub-title">Ôn tập &amp; 5 tầng độ nhớ</span>
+              <span class="clean-hub-sub" id="hub-memory-sub">3.823 từ trong kho · Chạm xem chi tiết</span>
+            </span>
+            <svg class="icon clean-hub-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="clean-hub-panel" id="hub-panel-memory">
+            <div class="kpi-overview">
+              <div class="kpi-overview-top">
+                <div class="kpi-overview-title">Tổng quan 5 tầng độ nhớ</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink-2)">
+                  <span class="mono" id="daily-progress-text">0%</span>
                 </div>
               </div>
-              <div class="chart-wrap" style="height:184px">
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <div class="kpi-label"><span class="kpi-dot kpi-dot-peach" aria-hidden="true"></span>Đến hạn hôm nay</div>
+                  <div class="kpi-value" id="kpi-due-words">0</div>
+                  <div class="kpi-sub">Gom từ mọi bộ thẻ</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label"><span class="kpi-dot kpi-dot-sage" aria-hidden="true"></span>Đã ôn hôm nay</div>
+                  <div class="kpi-value" id="kpi-reviewed-today">0</div>
+                  <div class="kpi-sub" id="kpi-streak-sub">Chuỗi: 0 ngày</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label"><span class="kpi-dot kpi-dot-sky" aria-hidden="true"></span>Kho từ đã nạp</div>
+                  <div class="kpi-value" id="kpi-loaded-words">0</div>
+                  <div class="kpi-sub">Đang tính dữ liệu...</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label"><span class="kpi-dot kpi-dot-lavender" aria-hidden="true"></span>Nhớ sâu (≥14 ngày)</div>
+                  <div class="kpi-value" id="kpi-mastered-words">0</div>
+                  <div class="kpi-sub">Mục tiêu: 3.823+ từ</div>
+                </div>
+              </div>
+              <div class="progress-track" style="display:none"><div class="progress-fill" id="daily-progress-bar" style="width:0%"></div></div>
+              <div class="memory-bar-wrap">
+                <div class="memory-bar-track" id="memory-bar-track" aria-label="Tỷ lệ 5 tầng độ nhớ"></div>
+                <div class="memory-bar-legend" id="memory-bar-legend"></div>
+              </div>
+            </div>
+
+            <div class="hero-main">
+              <div class="hero-top-row">
+                <div class="hero-eyebrow">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Ôn nhanh trong ngày</span>
+                </div>
+                <div class="seg-control" id="qt-mode-seg" role="tablist" aria-label="Chế độ ôn nhanh">
+                  <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-qt-mode="flip">Lật nhanh</button>
+                  <button type="button" class="seg-btn" role="tab" aria-selected="false" data-qt-mode="quiz">Quiz 4 đáp án</button>
+                </div>
+              </div>
+              <div class="hero-sub-controls">
+                <span class="badge badge-neutral" id="qt-deck-badge">Chủ đề</span>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <button type="button" class="btn btn-sm" id="btn-qt-speak" aria-label="Phát âm từ đang ôn" title="Phát âm từ đang ôn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <span>Đọc</span>
+                  </button>
+                  <button type="button" class="btn btn-sm" id="btn-qt-skip" title="Đổi từ ngẫu nhiên khác">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                    <span>Đổi từ</span>
+                  </button>
+                </div>
+              </div>
+              <div class="quick-test-box" id="quick-test-card" tabindex="0" role="button" aria-label="Chạm để xem nghĩa và đồng nghĩa của từ ngẫu nhiên">
+                <div class="qt-word" id="qt-word">—</div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center">
+                  <span class="badge badge-sage" id="qt-pos">noun</span>
+                  <span class="fc-ipa" id="qt-ipa"></span>
+                </div>
+                <div id="qt-hint" style="font-size:13px;color:var(--ink-3);margin-top:2px">Chạm vào thẻ để hiện nghĩa &amp; từ đồng nghĩa</div>
+                <div class="quiz-options" id="qt-quiz-options" style="display:none"></div>
+                <div id="qt-quiz-feedback" style="display:none"></div>
+                <div class="qt-answer" id="qt-answer">
+                  <div class="qt-meaning" id="qt-meaning"></div>
+                  <div class="qt-syn" id="qt-synonyms" style="display:none"></div>
+                  <div id="qt-example-wrap" style="background:var(--surface-2);border-radius:var(--r-sm);padding:12px 14px;text-align:left;display:none">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+                      <div style="flex:1;min-width:0">
+                        <div class="qt-ex" id="qt-example" style="font-weight:500"></div>
+                        <div id="qt-example-vi" style="font-size:13px;color:var(--ink-2);margin-top:4px"></div>
+                      </div>
+                      <button type="button" class="btn btn-sm" id="btn-qt-speak-ex" aria-label="Đọc câu mẫu" title="Đọc câu mẫu" style="min-height:36px;padding:6px 10px;flex-shrink:0">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="undo-bar" id="qt-undo-bar"><span id="qt-undo-text">Vừa chấm từ</span><button type="button" class="btn btn-sm" data-action="undo-srs">Hoàn tác</button></div>
+                <div class="srs-bar" id="qt-srs-bar"></div>
+                <div class="hero-actions">
+                  <div class="daily-stepper" style="border:none;background:var(--surface-2)">
+                    <label for="new-per-day-val">Gợi ý bộ mới/ngày:</label>
+                    <button type="button" class="stepper-btn" id="btn-dec-new" aria-label="Giảm số bộ mới mỗi ngày">−</button>
+                    <span class="mono" id="new-per-day-val" style="min-width:20px;text-align:center;font-weight:700;font-size:13.5px">2</span>
+                    <button type="button" class="stepper-btn" id="btn-inc-new" aria-label="Tăng số bộ mới mỗi ngày">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3: Lộ trình & Bộ thẻ đang học -->
+          <button type="button" class="clean-hub-card" data-hub-open-view="library">
+            <span class="clean-hub-icon hub-icon-lavender" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </span>
+            <span class="clean-hub-text">
+              <span class="clean-hub-title">Lộ trình &amp; Bộ thẻ đang học</span>
+              <span class="clean-hub-sub" id="hub-paths-sub">81 bộ đã nạp · 3.823 từ vựng</span>
+            </span>
+            <svg class="icon clean-hub-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <!-- CARD 4: Dự báo 7 ngày -->
+          <button type="button" class="clean-hub-card" data-hub-toggle="hub-panel-forecast" aria-expanded="false" aria-controls="hub-panel-forecast">
+            <span class="clean-hub-icon hub-icon-honey" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </span>
+            <span class="clean-hub-text">
+              <span class="clean-hub-title">Dự báo 7 ngày</span>
+              <span class="clean-hub-sub" id="hub-forecast-sub">Biểu đồ tải lượng ôn SM-2</span>
+            </span>
+            <svg class="icon clean-hub-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="clean-hub-panel" id="hub-panel-forecast">
+            <div class="card">
+              <div class="chart-wrap" style="height:200px">
                 <canvas id="forecast-chart" aria-label="Biểu đồ dự báo số từ đến hạn 7 ngày tới"></canvas>
               </div>
               <div id="forecast-fallback" style="display:none;margin-top:8px"></div>
-              <div id="forecast-alert" class="alert-banner alert-ok" style="margin-top:12px;padding:10px 12px;font-size:12.5px"></div>
+              <div id="forecast-alert" class="alert-banner alert-ok" style="margin-top:12px;padding:10px 12px;font-size:12.5px;border:none"></div>
             </div>
-          </div>
-        </div>
-
-        <div class="dash-grid">
-          <div class="col-7">
-            <div class="card">
-              <div class="section-head">
-                <div>
-                  <h2 class="section-title">Gợi ý chủ đề bộ thẻ hôm nay</h2>
-                  <div class="section-sub">Các bộ còn từ mới giúp bạn đi đều qua lộ trình</div>
-                </div>
-                <span class="badge badge-sage mono" id="suggested-decks-badge">2 bộ</span>
-              </div>
-              <div id="suggested-decks-list" class="deck-list"></div>
-            </div>
-          </div>
-
-          <div class="col-5">
-            <div class="card-band">
-              <div class="section-head" style="margin-bottom:12px">
-                <h2 class="section-title" style="font-size:18px">Lộ trình học</h2>
-                <a href="https://openquiz.ai/user-words" target="_blank" rel="noopener noreferrer" class="btn btn-sm">
-                  <span>Mở OpenQuiz</span>
-                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-                </a>
-              </div>
-              <div id="path-summary-list" style="display:flex;flex-direction:column;gap:10px"></div>
+            <div class="card" style="display:none">
+              <span id="suggested-decks-badge">2 bộ</span>
+              <div id="suggested-decks-list"></div>
+              <div id="path-summary-list"></div>
             </div>
           </div>
         </div>
@@ -2946,8 +3313,17 @@
             </div>
           </div>
 
-          <!-- Full Word List with Per-Word SRS Status -->
-          <div class="word-list-grid">
+          <!-- Collapsible Word List Toggle (keeps Flashcard/Quiz focused & airy) -->
+          <div class="word-list-toggle-bar">
+            <button type="button" class="btn-word-list-toggle" id="btn-toggle-word-list" aria-expanded="false" aria-controls="studio-word-list-section">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span id="word-list-toggle-label">Danh sách từ</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+
+          <!-- Full Word List with Per-Word SRS Status (Collapsed by default) -->
+          <div class="word-list-grid collapsible-list" id="studio-word-list-section">
             <div class="section-head" style="margin-bottom:6px">
               <h3 class="section-title" style="font-size:19px" id="word-list-title">Danh sách từ trong phiên</h3>
               <div class="word-list-tools">
@@ -2987,14 +3363,14 @@
         </div>
       </section>
 
-      <!-- VIEW 3: THƯ VIỆN BỘ THẺ & 100 Ô READING -->
+      <!-- VIEW 3: THƯ VIỆN BỘ THẺ & 100 Ô READING (Clean Minimalist) -->
       <section id="view-library" class="view-section" aria-label="Thư viện bộ thẻ chủ đề và kho bài Reading">
-        <div class="section-head">
+        <div class="lib-path-banner" id="library-path-banner">
           <div>
-            <h2 class="section-title" style="font-size:26px">Bộ thẻ chủ đề</h2>
-            <div class="section-sub">Theo dõi tiến độ chi tiết theo từng từ và quản lý nhanh 100 ô Reading song ngữ</div>
+            <div class="lib-path-banner-title" id="library-banner-title">Tất cả lộ trình học</div>
+            <div class="lib-path-banner-meta mono" id="library-banner-meta">Đang tải thống kê...</div>
           </div>
-          <span class="badge badge-sage mono" id="library-result-count">0 / 0 bộ</span>
+          <span class="badge badge-sky mono" id="library-result-count">0 / 0 bộ</span>
         </div>
 
         <div class="path-pills" id="library-path-pills"></div>
@@ -3003,14 +3379,14 @@
           <input type="search" id="library-search" class="text-input" placeholder="Tìm bộ thẻ hoặc bài Reading..." style="flex:1;min-width:220px" aria-label="Tìm kiếm bộ thẻ" />
           <select id="library-status-filter" class="select-input" aria-label="Lọc trạng thái bộ thẻ">
             <option value="all">Tất cả bộ thẻ</option>
-            <option value="has-cards">Đã nạp đủ từ + Đồng nghĩa &amp; Ví dụ</option>
-            <option value="has-due">Đang có từ đến hạn hôm nay</option>
+            <option value="has-cards">Đã nạp từ vựng</option>
+            <option value="has-due">Đang có từ đến hạn</option>
             <option value="pending-import">Đang chờ nạp từ</option>
           </select>
         </div>
 
         <div id="reading-100-map" style="display:none"></div>
-        <div id="library-grid" class="library-grid"></div>
+        <div id="library-grid" class="library-grid clean-deck-list"></div>
       </section>
 
       <!-- VIEW 4: DỮ LIỆU & ĐỒNG BỘ -->
@@ -4433,20 +4809,39 @@
       if (currentView === 'today') renderTodayDashboard();
     }
 
+    let undoToastTimer = null;
+
+    function hideUndoFloatingToast() {
+      if (undoToastTimer) { clearTimeout(undoToastTimer); undoToastTimer = null; }
+      const t = document.getElementById('undo-floating-toast');
+      if (t) t.classList.remove('show');
+    }
+
     function updateUndoBars() {
       const studioBar = document.getElementById('studio-undo-bar');
       const studioTxt = document.getElementById('studio-undo-text');
       const qtBar = document.getElementById('qt-undo-bar');
       const qtTxt = document.getElementById('qt-undo-text');
       if (studioBar && studioTxt) {
-        const show = Boolean(lastSrsUndo && lastSrsUndo.source === 'studio');
-        studioBar.classList.toggle('show', show);
-        if (show) studioTxt.textContent = `Vừa chấm "${lastSrsUndo.word}" → ${lastSrsUndo.ratingLabel}`;
+        studioBar.classList.remove('show');
+        if (lastSrsUndo) studioTxt.textContent = `Vừa chấm "${lastSrsUndo.word}" → ${lastSrsUndo.ratingLabel}`;
       }
       if (qtBar && qtTxt) {
-        const show = Boolean(lastSrsUndo && lastSrsUndo.source === 'qt');
-        qtBar.classList.toggle('show', show);
-        if (show) qtTxt.textContent = `Vừa chấm "${lastSrsUndo.word}" → ${lastSrsUndo.ratingLabel}`;
+        qtBar.classList.remove('show');
+        if (lastSrsUndo) qtTxt.textContent = `Vừa chấm "${lastSrsUndo.word}" → ${lastSrsUndo.ratingLabel}`;
+      }
+      // Show sleek 4-second floating Undo toast whenever a fresh rating is recorded
+      const floatToast = document.getElementById('undo-floating-toast');
+      const floatTxt = document.getElementById('undo-floating-text');
+      if (!lastSrsUndo) { hideUndoFloatingToast(); return; }
+      if (floatToast && floatTxt) {
+        floatTxt.textContent = `"${lastSrsUndo.word}" → ${lastSrsUndo.ratingLabel}`;
+        floatToast.classList.add('show');
+        if (undoToastTimer) clearTimeout(undoToastTimer);
+        undoToastTimer = setTimeout(() => {
+          floatToast.classList.remove('show');
+          undoToastTimer = null;
+        }, 4000);
       }
     }
 
@@ -4608,7 +5003,7 @@
       const resolved = getResolvedTheme();
       document.documentElement.dataset.theme = resolved;
       const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0B0D12' : '#F7F8FC');
+      if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0E1F2E' : '#F3F6F9');
       const toggleBtn = document.getElementById('btn-theme-toggle');
       if (toggleBtn) {
         toggleBtn.setAttribute('aria-pressed', String(resolved === 'dark'));
@@ -5063,22 +5458,39 @@
       const dueTitle = document.getElementById('due-banner-title');
       const dueChips = document.getElementById('due-banner-chips');
       const startBtn = document.getElementById('btn-one-tap-start');
-      if (dueWords.length > 0) {
-        if (dueTitle) dueTitle.textContent = `Có ${dueWords.length} từ đến hạn ôn hôm nay`;
-        if (dueChips) {
-          dueChips.innerHTML = dueWords.slice(0, 4).map(c => `<span class="due-hero-chip">${escapeHtml(c.word)}</span>`).join('')
-            + (dueWords.length > 4 ? `<span class="due-hero-chip">+${dueWords.length - 4} từ nữa</span>` : '');
-        }
-        startBtn.innerHTML = `${SVG_ICONS.play}<span>Ôn ${dueWords.length} từ ngay</span>`;
-      } else {
-        if (dueTitle) dueTitle.textContent = 'Tuyệt vời — không còn từ đến hạn!';
-        if (dueChips) dueChips.innerHTML = `<span class="due-hero-chip">Sẵn sàng mở thêm bộ thẻ mới hôm nay</span>`;
-        if (suggestedDecks.length > 0) {
-          startBtn.innerHTML = `${SVG_ICONS.play}<span>Học: ${escapeHtml(suggestedDecks[0].deck.title)}</span>`;
-        } else {
-          startBtn.innerHTML = `${SVG_ICONS.play}<span>Mở phòng lật thẻ</span>`;
-        }
+      if (dueTitle) {
+        dueTitle.textContent = dueWords.length > 0
+          ? `${dueWords.length} từ đang chờ bạn ôn hôm nay`
+          : 'Không còn từ đến hạn hôm nay';
       }
+      if (dueChips) dueChips.innerHTML = '';
+      if (startBtn) {
+        startBtn.innerHTML = dueWords.length > 0
+          ? `${SVG_ICONS.play}<span>Ôn ngay · ${dueWords.length} từ đến hạn</span>`
+          : `${SVG_ICONS.play}<span>Ôn ngay · ${suggestedDecks.length > 0 ? escapeHtml(suggestedDecks[0].deck.title) : 'Mở phòng lật thẻ'}</span>`;
+      }
+
+      // Populate concise 1-line subtitles for the 4 clean Today hub cards
+      const goalVal = Math.max(5, Math.min(200, Number(appState.settings.dailyWordGoal) || 20));
+      const hubProgSub = document.getElementById('hub-progress-sub');
+      if (hubProgSub) hubProgSub.textContent = `${reviewedToday}/${goalVal} từ hôm nay · Chuỗi ${streak} ngày`;
+      const hubMemSub = document.getElementById('hub-memory-sub');
+      if (hubMemSub) {
+        const weakWords = allCards.filter(c => {
+          const p = appState.wordProgress[c.id];
+          return p && p.status === 'learning';
+        }).length;
+        hubMemSub.textContent = `${masteredWords.toLocaleString('vi-VN')} nhớ sâu · ${weakWords} cần ôn · ${allCards.length.toLocaleString('vi-VN')} từ`;
+      }
+      const hubPathsSub = document.getElementById('hub-paths-sub');
+      if (hubPathsSub) {
+        const loadedDecksCount = DECKS_CATALOG.filter(d => getDeckCardsPure(appState, d.id).length > 0).length;
+        hubPathsSub.textContent = `${loadedDecksCount}/${DECKS_CATALOG.length} bộ đã nạp · ${allCards.length.toLocaleString('vi-VN')} từ`;
+      }
+      const fc7 = buildSevenDayWordForecast(appState, todayStr);
+      const peak7 = fc7.reduce((m, x) => x.due > m.due ? x : m, fc7[0] || { label: 'Hôm nay', due: 0 });
+      const hubFcSub = document.getElementById('hub-forecast-sub');
+      if (hubFcSub) hubFcSub.textContent = peak7.due > 0 ? `Cao điểm: ${peak7.label} (${peak7.due} từ)` : 'Tải lượng nhẹ nhàng · Lịch SM-2';
 
       renderMemory5TierBar(allCards);
       renderGoalAndHeatmap(todayStr, reviewedToday, streak);
@@ -5853,6 +6265,8 @@
 
       document.getElementById('word-list-title').textContent = isDueSession ? 'Danh sách từ đến hạn hôm nay' : `Danh sách từ — ${activeDeck.title}`;
       document.getElementById('word-list-count').textContent = `${indexedCards.length}/${fcCards.length} từ`;
+      const wlToggleLbl = document.getElementById('word-list-toggle-label');
+      if (wlToggleLbl) wlToggleLbl.textContent = `Danh sách từ (${fcCards.length})`;
 
       if (indexedCards.length === 0) {
         listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--ink-3);padding:20px;font-size:13.5px">Không có từ nào khớp bộ lọc hiện tại.</div>`;
@@ -6013,47 +6427,20 @@
     function renderDeckCardHtml(deck, todayStr) {
       const path = getPathById(deck.pathId);
       const st = getDeckWordStatsPure(appState, deck.id, todayStr);
-      const learnedCount = st.reviewCount + st.masteredCount;
-      const pct = st.totalLoaded > 0 ? Math.round((learnedCount / st.totalLoaded) * 100) : 0;
-      const circSm = 138.23;
-      const offsetSm = (circSm * (1 - pct / 100)).toFixed(2);
-      const statusTag = st.totalLoaded > 0
-        ? `<span class="badge badge-lavender">Đã nạp ${st.totalLoaded} từ</span>`
-        : `<span class="badge badge-neutral">Chờ nạp từ</span>`;
-      const dueTag = st.dueCount > 0 ? `<span class="badge badge-peach mono">${st.dueCount} đến hạn</span>` : '';
-      const detailMeta = st.totalLoaded > 0
-        ? `Chưa học: ${st.newCount} · Đang ôn: ${st.learningCount + st.reviewCount} · Nhớ sâu: ${st.masteredCount}`
-        : (deck.words > 0 ? `${deck.words} từ trên OpenQuiz` : 'Ô trống chờ đồng bộ từ Google Sheets');
+      const totalShow = st.totalLoaded > 0 ? st.totalLoaded : (deck.words || 0);
+      const subHtml = st.totalLoaded > 0
+        ? `${totalShow} từ${st.dueCount > 0 ? ` · <span class="deck-row-clean-due">${st.dueCount} đến hạn</span>` : ` · ${st.masteredCount} nhớ sâu`}`
+        : (totalShow > 0 ? `${totalShow} từ · Chờ nạp` : 'Chờ đồng bộ Google Sheets');
 
       return `
-        <article class="deck-item">
-          <div class="deck-item-top" style="align-items:center">
-            <div style="min-width:0;flex:1">
-              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-                <span class="badge ${path.badgeClass}">${escapeHtml(path.shortName)} #${deck.order}</span>
-                ${statusTag}
-                ${dueTag}
-              </div>
-              <div class="deck-name">${escapeHtml(deck.title)}</div>
-              <div class="deck-meta">${detailMeta}</div>
-            </div>
-            ${st.totalLoaded > 0 ? `
-              <div class="svg-ring-wrap ring-sm" aria-label="Tiến độ ${pct}%">
-                <svg class="svg-ring" viewBox="0 0 56 56" aria-hidden="true">
-                  <circle class="svg-ring-track" cx="28" cy="28" r="22" />
-                  <circle class="svg-ring-fill" cx="28" cy="28" r="22" stroke-dasharray="${circSm}" stroke-dashoffset="${offsetSm}" />
-                </svg>
-                <div class="svg-ring-center"><span class="svg-ring-big">${pct}%</span></div>
-              </div>
-            ` : ''}
-          </div>
-          <div class="deck-actions-row">
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-primary btn-sm" data-open-session="${deck.id}">${st.totalLoaded > 0 ? 'Lật thẻ / Quiz' : 'Mở ô thẻ'}</button>
-              <a href="${escapeHtml(deck.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><span>Nguồn</span>${SVG_ICONS.arrowUpRight}</a>
-            </div>
-          </div>
-        </article>
+        <button type="button" class="deck-row-clean" data-open-session="${deck.id}">
+          <span class="deck-icon-tile ${path.badgeClass}">#${deck.order}</span>
+          <span class="deck-row-clean-body">
+            <span class="deck-row-clean-title">${escapeHtml(deck.title)}</span>
+            <span class="deck-row-clean-sub mono">${subHtml}</span>
+          </span>
+          <svg class="icon deck-row-clean-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       `;
     }
 
@@ -6065,6 +6452,22 @@
       document.getElementById('library-path-pills').innerHTML = pillsData.map(it =>
         `<button type="button" class="path-pill ${libraryPathFilter === it.id ? 'active' : ''}" data-path-filter="${it.id}">${escapeHtml(it.label)}</button>`
       ).join('');
+
+      // Update clean Path Overview Banner at top of Library
+      const bTitle = document.getElementById('library-banner-title');
+      const bMeta = document.getElementById('library-banner-meta');
+      if (libraryPathFilter === 'all') {
+        const totalLoadedWords = getAllLoadedCardsPure(appState).length;
+        const loadedDecks = DECKS_CATALOG.filter(d => getDeckCardsPure(appState, d.id).length > 0).length;
+        if (bTitle) bTitle.textContent = 'Tất cả lộ trình học';
+        if (bMeta) bMeta.textContent = `${DECKS_CATALOG.length} bộ (${loadedDecks} đã nạp) · ${totalLoadedWords.toLocaleString('vi-VN')} từ thật`;
+      } else {
+        const selPath = getPathById(libraryPathFilter);
+        const pathDecks = DECKS_CATALOG.filter(d => d.pathId === selPath.id);
+        const pathLoaded = pathDecks.reduce((s, d) => s + getDeckCardsPure(appState, d.id).length, 0);
+        if (bTitle) bTitle.textContent = selPath.name;
+        if (bMeta) bMeta.textContent = `${pathDecks.length} bộ · ${(pathLoaded > 0 ? pathLoaded : selPath.wordCount).toLocaleString('vi-VN')} từ`;
+      }
 
       renderReading100Map(todayStr);
 
@@ -6392,6 +6795,36 @@
         if (e.target.closest('#btn-summary-home')) {
           sessionRetryCards = null;
           switchView('today');
+          return;
+        }
+
+        const hubOpenBtn = e.target.closest('[data-hub-open-view]');
+        if (hubOpenBtn) {
+          switchView(hubOpenBtn.getAttribute('data-hub-open-view'));
+          return;
+        }
+        const hubToggleBtn = e.target.closest('[data-hub-toggle]');
+        if (hubToggleBtn) {
+          const panelId = hubToggleBtn.getAttribute('data-hub-toggle');
+          const panel = document.getElementById(panelId);
+          if (panel) {
+            const willOpen = !panel.classList.contains('open');
+            panel.classList.toggle('open', willOpen);
+            hubToggleBtn.setAttribute('aria-expanded', String(willOpen));
+            if (willOpen && panelId === 'hub-panel-forecast' && typeof forecastChartInstance !== 'undefined' && forecastChartInstance) {
+              setTimeout(() => { try { forecastChartInstance.resize(); } catch (err) {} }, 60);
+            }
+          }
+          return;
+        }
+        const wlToggleBtn = e.target.closest('#btn-toggle-word-list');
+        if (wlToggleBtn) {
+          const sec = document.getElementById('studio-word-list-section');
+          if (sec) {
+            const willOpen = !sec.classList.contains('open');
+            sec.classList.toggle('open', willOpen);
+            wlToggleBtn.setAttribute('aria-expanded', String(willOpen));
+          }
           return;
         }
 
@@ -7490,5 +7923,9 @@
       });
     }
   </script>
+  <div class="undo-floating-toast" id="undo-floating-toast" role="status" aria-live="polite">
+    <span id="undo-floating-text">Vừa chấm từ</span>
+    <button type="button" class="undo-toast-btn" data-action="undo-srs">Hoàn tác</button>
+  </div>
 </body>
 </html>

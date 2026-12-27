@@ -1,4 +1,4 @@
-const CACHE_NAME = 'openquiz-srs-pwa-v5-mobile-polish';
+const CACHE_NAME = 'openquiz-srs-pwa-v6-clean-ui';
 const CORE_ASSETS = [
   './',
   './index.html',
